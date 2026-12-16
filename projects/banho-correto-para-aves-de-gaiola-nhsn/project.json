@@ -1,0 +1,2017 @@
+{
+  "id": "banho-correto-para-aves-de-gaiola-nhsn",
+  "meta": {
+    "title": "Banho Correto para Aves de Gaiola",
+    "topic": "explique a forma correta de oferecer banho para uma ave criada em cativeiro",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920,
+    "narrativeFormat": "iterative-refinement",
+    "targetDurationSec": 75,
+    "voice": {
+      "model": "gemini-3.8-flash-tts",
+      "voiceName": "Fenrir",
+      "style": "Didático, curioso, leve e visual"
+    },
+    "audioDesign": {
+      "bgmTrack": "curious",
+      "bgmVolume": 0.16,
+      "autoDucking": true,
+      "enableSfx": true,
+      "sfxVolume": 0.32
+    }
+  },
+  "world": {
+    "template": "declarative-dsl",
+    "theme": "paper-warm",
+    "captionStyle": "notebook-pill",
+    "badgeText": "Cuidado com Aves",
+    "declarative": {
+      "backdropColor": "#F8F5EE",
+      "flows": [
+        {
+          "id": "fluxo_agua_forte",
+          "label": "Jato contínuo"
+        },
+        {
+          "id": "fluxo_respingos",
+          "label": "Banho saudável"
+        }
+      ],
+      "targets": {
+        "alvo_goticula": {
+          "label": "Dúvida sobre o banho",
+          "cx": 560,
+          "cy": 680,
+          "rx": 50,
+          "ry": 50,
+          "labelX": 560,
+          "labelY": 600,
+          "color": "#7DD3FC"
+        },
+        "alvo_jato_direto": {
+          "label": "Jato forte na torneira",
+          "cx": 620,
+          "cy": 760,
+          "rx": 70,
+          "ry": 100,
+          "labelX": 730,
+          "labelY": 760,
+          "color": "#FF6B4A"
+        },
+        "alvo_narinas": {
+          "label": "Risco respiratório",
+          "cx": 560,
+          "cy": 800,
+          "rx": 65,
+          "ry": 65,
+          "labelX": 560,
+          "labelY": 700,
+          "color": "#EF476F"
+        },
+        "alvo_nivel_perigoso": {
+          "label": "Nível de água perigoso",
+          "cx": 560,
+          "cy": 870,
+          "rx": 110,
+          "ry": 60,
+          "labelX": 560,
+          "labelY": 770,
+          "color": "#FF6B4A"
+        },
+        "alvo_prato_ideal": {
+          "label": "Prato raso e seguro",
+          "cx": 560,
+          "cy": 890,
+          "rx": 130,
+          "ry": 50,
+          "labelX": 560,
+          "labelY": 810,
+          "color": "#2A9D8F"
+        }
+      },
+      "stateGroups": {
+        "metodo_banho": [
+          "nenhum",
+          "torneira_direta",
+          "tigela_funda",
+          "prato_raso"
+        ],
+        "estado_ave": [
+          "normal",
+          "assustada",
+          "em_risco",
+          "feliz_limpa"
+        ],
+        "horario_luz": [
+          "manha",
+          "fim_de_tarde"
+        ]
+      },
+      "prefabs": {
+        "scenery_sala_janela": {
+          "id": "scenery_sala_janela",
+          "kind": "scenery",
+          "views": {
+            "day": [
+              {
+                "id": "bg_wall",
+                "layer": "background",
+                "kind": "rect",
+                "x": 0,
+                "y": 0,
+                "w": 1080,
+                "h": 1920,
+                "rx": 10,
+                "fill": "#F8F5EE",
+                "stroke": "none",
+                "hatch": false
+              },
+              {
+                "id": "bg_floor",
+                "layer": "background",
+                "kind": "rect",
+                "x": 0,
+                "y": 1400,
+                "w": 1080,
+                "h": 520,
+                "rx": 10,
+                "fill": "#EFE6D5",
+                "stroke": "none",
+                "hatch": false
+              },
+              {
+                "id": "bg_floor_skirting",
+                "layer": "background",
+                "kind": "rect",
+                "x": 0,
+                "y": 1380,
+                "w": 1080,
+                "h": 20,
+                "rx": 10,
+                "fill": "#D9B791",
+                "stroke": "none",
+                "hatch": false
+              },
+              {
+                "id": "window_sky",
+                "layer": "background",
+                "kind": "rect",
+                "x": 450,
+                "y": 300,
+                "w": 530,
+                "h": 680,
+                "rx": 10,
+                "fill": "#DCEFFB",
+                "stroke": "none",
+                "hatch": false
+              },
+              {
+                "id": "outside_foliage_1",
+                "layer": "background",
+                "kind": "circle",
+                "cx": 520,
+                "cy": 920,
+                "r": 120,
+                "fill": "#A3DE83",
+                "stroke": "none",
+                "hatch": false
+              },
+              {
+                "id": "outside_foliage_2",
+                "layer": "background",
+                "kind": "circle",
+                "cx": 640,
+                "cy": 900,
+                "r": 140,
+                "fill": "#2A9D8F",
+                "stroke": "none",
+                "hatch": false
+              },
+              {
+                "id": "outside_foliage_3",
+                "layer": "background",
+                "kind": "circle",
+                "cx": 880,
+                "cy": 930,
+                "r": 110,
+                "fill": "#A3DE83",
+                "stroke": "none",
+                "hatch": false
+              },
+              {
+                "id": "outside_sun_glow",
+                "layer": "background",
+                "kind": "circle",
+                "cx": 850,
+                "cy": 420,
+                "r": 75,
+                "fill": "#FFE066",
+                "stroke": "none",
+                "hatch": false
+              },
+              {
+                "id": "sunlight_beam",
+                "layer": "background",
+                "kind": "polygon",
+                "points": [
+                  [
+                    750,
+                    420
+                  ],
+                  [
+                    980,
+                    420
+                  ],
+                  [
+                    900,
+                    1150
+                  ],
+                  [
+                    350,
+                    1150
+                  ]
+                ],
+                "fill": "#FFFDF7",
+                "stroke": "none",
+                "hatch": false
+              },
+              {
+                "id": "window_frame_outer",
+                "layer": "background",
+                "kind": "rect",
+                "x": 440,
+                "y": 290,
+                "w": 550,
+                "h": 700,
+                "rx": 10,
+                "fill": "none",
+                "stroke": "#264653",
+                "strokeWidth": 10,
+                "hatch": false
+              },
+              {
+                "id": "window_mullion_v",
+                "layer": "background",
+                "kind": "line",
+                "x1": 715,
+                "y1": 290,
+                "x2": 715,
+                "y2": 990,
+                "stroke": "#264653",
+                "strokeWidth": 8,
+                "dashed": false
+              },
+              {
+                "id": "window_mullion_h",
+                "layer": "background",
+                "kind": "line",
+                "x1": 440,
+                "y1": 640,
+                "x2": 990,
+                "y2": 640,
+                "stroke": "#264653",
+                "strokeWidth": 8,
+                "dashed": false
+              },
+              {
+                "id": "window_sill",
+                "layer": "background",
+                "kind": "rect",
+                "x": 410,
+                "y": 990,
+                "w": 610,
+                "h": 30,
+                "rx": 10,
+                "fill": "#264653",
+                "stroke": "none",
+                "hatch": false
+              },
+              {
+                "id": "curtain_left",
+                "layer": "background",
+                "kind": "polygon",
+                "points": [
+                  [
+                    380,
+                    270
+                  ],
+                  [
+                    440,
+                    270
+                  ],
+                  [
+                    460,
+                    650
+                  ],
+                  [
+                    430,
+                    1020
+                  ],
+                  [
+                    370,
+                    1020
+                  ]
+                ],
+                "fill": "#F4A261",
+                "stroke": "none",
+                "hatch": false
+              },
+              {
+                "id": "curtain_right",
+                "layer": "background",
+                "kind": "polygon",
+                "points": [
+                  [
+                    990,
+                    270
+                  ],
+                  [
+                    1050,
+                    270
+                  ],
+                  [
+                    1060,
+                    1020
+                  ],
+                  [
+                    1000,
+                    1020
+                  ],
+                  [
+                    970,
+                    650
+                  ]
+                ],
+                "fill": "#F4A261",
+                "stroke": "none",
+                "hatch": false
+              },
+              {
+                "id": "indoor_plant_pot",
+                "layer": "background",
+                "kind": "polygon",
+                "points": [
+                  [
+                    80,
+                    1150
+                  ],
+                  [
+                    140,
+                    1150
+                  ],
+                  [
+                    130,
+                    1260
+                  ],
+                  [
+                    90,
+                    1260
+                  ]
+                ],
+                "fill": "#F4A261",
+                "stroke": "none",
+                "hatch": false
+              },
+              {
+                "id": "indoor_plant_leaves_1",
+                "layer": "background",
+                "kind": "circle",
+                "cx": 90,
+                "cy": 1110,
+                "r": 45,
+                "fill": "#2A9D8F",
+                "stroke": "none",
+                "hatch": false
+              },
+              {
+                "id": "indoor_plant_leaves_2",
+                "layer": "background",
+                "kind": "circle",
+                "cx": 130,
+                "cy": 1090,
+                "r": 50,
+                "fill": "#A3DE83",
+                "stroke": "none",
+                "hatch": false
+              },
+              {
+                "id": "bancada_top_surface",
+                "layer": "background",
+                "kind": "polygon",
+                "points": [
+                  [
+                    160,
+                    1160
+                  ],
+                  [
+                    1040,
+                    1160
+                  ],
+                  [
+                    1080,
+                    1240
+                  ],
+                  [
+                    100,
+                    1240
+                  ]
+                ],
+                "fill": "#F9E5B4",
+                "stroke": "none",
+                "hatch": false
+              },
+              {
+                "id": "bancada_front_edge",
+                "layer": "background",
+                "kind": "rect",
+                "x": 100,
+                "y": 1240,
+                "w": 980,
+                "h": 20,
+                "rx": 10,
+                "fill": "#D9B791",
+                "stroke": "none",
+                "hatch": false
+              },
+              {
+                "id": "bancada_body",
+                "layer": "background",
+                "kind": "rect",
+                "x": 120,
+                "y": 1260,
+                "w": 940,
+                "h": 240,
+                "rx": 10,
+                "fill": "#C68B59",
+                "stroke": "none",
+                "hatch": false
+              },
+              {
+                "id": "bancada_leg_shadow",
+                "layer": "background",
+                "kind": "rect",
+                "x": 120,
+                "y": 1490,
+                "w": 940,
+                "h": 10,
+                "rx": 10,
+                "fill": "#7C4A2D",
+                "stroke": "none",
+                "hatch": false
+              }
+            ]
+          }
+        },
+        "obj_torneira": {
+          "id": "obj_torneira",
+          "kind": "object",
+          "views": {
+            "side": [
+              {
+                "id": "torn_bancada",
+                "layer": "background",
+                "kind": "rect",
+                "x": -220,
+                "y": 180,
+                "w": 440,
+                "h": 40,
+                "rx": 4,
+                "fill": "#E2E8F0",
+                "stroke": "#264653",
+                "hatch": false
+              },
+              {
+                "id": "torn_pia_corte",
+                "layer": "background",
+                "kind": "path",
+                "d": "M -180 220 L -180 270 Q 0 310 180 270 L 180 220 Z",
+                "fill": "#CBD5E1",
+                "stroke": "#264653"
+              },
+              {
+                "id": "torn_base_fixacao",
+                "layer": "exterior",
+                "kind": "rect",
+                "x": -160,
+                "y": 140,
+                "w": 50,
+                "h": 40,
+                "rx": 6,
+                "fill": "#94A3B8",
+                "stroke": "#264653",
+                "hatch": false
+              },
+              {
+                "id": "torn_corpo_metal",
+                "layer": "exterior",
+                "kind": "path",
+                "d": "M -145 140 L -145 -60 Q -145 -160 -40 -160 Q 50 -160 50 -60 L 50 -20",
+                "fill": "none",
+                "stroke": "#CBD5E1",
+                "strokeWidth": 12
+              },
+              {
+                "id": "torn_brilho_metal",
+                "layer": "exterior",
+                "motion": "pulse",
+                "pivotX": 50,
+                "pivotY": 50,
+                "kind": "path",
+                "d": "M -140 130 L -140 -55 Q -140 -150 -40 -150 Q 42 -150 42 -60",
+                "fill": "none",
+                "stroke": "#FFFDF7",
+                "strokeWidth": 5
+              },
+              {
+                "id": "torn_bocal_saida",
+                "layer": "exterior",
+                "kind": "rect",
+                "x": 34,
+                "y": -20,
+                "w": 32,
+                "h": 16,
+                "rx": 3,
+                "fill": "#94A3B8",
+                "stroke": "#264653",
+                "hatch": false
+              },
+              {
+                "id": "torn_valvula_haste",
+                "layer": "exterior",
+                "kind": "rect",
+                "x": -143,
+                "y": 15,
+                "w": 26,
+                "h": 14,
+                "rx": 2,
+                "fill": "#264653",
+                "stroke": "#264653",
+                "hatch": false
+              },
+              {
+                "id": "torn_manipulo_cruzeta",
+                "layer": "exterior",
+                "kind": "path",
+                "d": "M -180 22 L -110 22 M -145 -13 L -145 57",
+                "stroke": "#F4A261",
+                "strokeWidth": 10
+              }
+            ]
+          },
+          "states": {
+            "aberta": [
+              {
+                "id": "st_ab_manipulo_rot",
+                "layer": "foreground",
+                "kind": "path",
+                "d": "M -170 0 L -120 44 M -120 0 L -170 44",
+                "stroke": "#2A9D8F",
+                "strokeWidth": 8
+              },
+              {
+                "id": "st_ab_fluxo_continuo",
+                "layer": "mechanics",
+                "kind": "rect",
+                "x": 42,
+                "y": -4,
+                "w": 16,
+                "h": 224,
+                "rx": 6,
+                "fill": "#7DD3FC",
+                "stroke": "#48A0F5",
+                "hatch": false
+              },
+              {
+                "id": "st_ab_linhas_fluxo",
+                "layer": "foreground",
+                "kind": "curveFlow",
+                "d": "M 50 -4 L 50 210",
+                "color": "#2E86DE",
+                "width": 6,
+                "speed": 6,
+                "showArrowHead": true,
+                "label": "Fluxo forte / Perigoso",
+                "labelX": 160,
+                "labelY": 300
+              },
+              {
+                "id": "st_ab_respingos",
+                "layer": "foreground",
+                "kind": "particles",
+                "x": 60,
+                "y": 300,
+                "spreadX": 40,
+                "travelX": 0,
+                "travelY": -35,
+                "color": "#7DD3FC",
+                "style": "drops",
+                "count": 6
+              }
+            ],
+            "fechada": [
+              {
+                "id": "st_fc_gota_tip",
+                "layer": "foreground",
+                "kind": "circle",
+                "cx": 50,
+                "cy": 2,
+                "r": 7,
+                "fill": "#7DD3FC",
+                "stroke": "#2E86DE",
+                "hatch": false
+              },
+              {
+                "id": "st_fc_texto_status",
+                "layer": "foreground",
+                "kind": "text",
+                "x": 80,
+                "y": 280,
+                "text": "Torneira Fechada",
+                "size": 22,
+                "color": "#264653",
+                "pillColor": "#FFFDF7"
+              }
+            ]
+          }
+        },
+        "obj_tigela_funda": {
+          "id": "obj_tigela_funda",
+          "kind": "object",
+          "views": {
+            "side": [
+              {
+                "id": "tf_s_base_p_",
+                "layer": "exterior",
+                "kind": "ellipse",
+                "cx": 0,
+                "cy": 130,
+                "rx": 90,
+                "ry": 18,
+                "fill": "#CBD5E1",
+                "stroke": "#264653"
+              },
+              {
+                "id": "tf_s_corpo_louca",
+                "layer": "exterior",
+                "kind": "path",
+                "d": "M -160 -40 C -170 60 -110 130 0 130 C 110 130 170 60 160 -40 Z",
+                "fill": "#FFFDF7",
+                "stroke": "#264653"
+              },
+              {
+                "id": "tf_s_borda_topo",
+                "layer": "exterior",
+                "kind": "ellipse",
+                "cx": 0,
+                "cy": -40,
+                "rx": 160,
+                "ry": 28,
+                "fill": "#F8F5EE",
+                "stroke": "#264653"
+              },
+              {
+                "id": "tf_s_faixa_decorativa",
+                "layer": "exterior",
+                "kind": "path",
+                "d": "M -152 0 C -120 40 120 40 152 0",
+                "fill": "none",
+                "stroke": "#F4A261",
+                "strokeWidth": 8
+              }
+            ],
+            "cutaway": [
+              {
+                "id": "tf_c_fundo_cavidade",
+                "layer": "interior",
+                "kind": "path",
+                "d": "M -145 -35 C -155 50 -100 115 0 115 C 100 115 155 50 145 -35 Z",
+                "fill": "#EDF6F5",
+                "stroke": "#2A9D8F"
+              },
+              {
+                "id": "tf_c_liquido_fundo",
+                "layer": "mechanics",
+                "motion": "pulse",
+                "pivotX": 50,
+                "pivotY": 50,
+                "kind": "liquid",
+                "x": 40,
+                "y": 280,
+                "w": 280,
+                "h": 140,
+                "rx": 8,
+                "fillLevel": 0.85,
+                "color": "#48A0F5",
+                "waveColor": "#7DD3FC"
+              },
+              {
+                "id": "tf_c_alerta_afogamento",
+                "layer": "foreground",
+                "kind": "arrow",
+                "x1": 170,
+                "y1": 260,
+                "x2": 60,
+                "y2": 260,
+                "color": "#EF476F",
+                "strokeWidth": 6,
+                "label": "Risco: Muito Funda!"
+              },
+              {
+                "id": "tf_c_linha_nivel_alto",
+                "layer": "foreground",
+                "kind": "line",
+                "x1": -130,
+                "y1": -10,
+                "x2": 130,
+                "y2": -10,
+                "stroke": "#EF476F",
+                "strokeWidth": 4,
+                "dashed": true
+              }
+            ]
+          },
+          "states": {
+            "cheia": [
+              {
+                "id": "st_ch_superficie_agua",
+                "layer": "foreground",
+                "kind": "ellipse",
+                "cx": 0,
+                "cy": -35,
+                "rx": 145,
+                "ry": 22,
+                "fill": "#7DD3FC",
+                "stroke": "#2E86DE"
+              },
+              {
+                "id": "st_ch_brilho_agua",
+                "layer": "foreground",
+                "kind": "ellipse",
+                "cx": -40,
+                "cy": -38,
+                "rx": 50,
+                "ry": 8,
+                "fill": "#FFFDF7"
+              },
+              {
+                "id": "st_ch_ondas",
+                "layer": "foreground",
+                "kind": "particles",
+                "x": 60,
+                "y": 300,
+                "spreadX": 90,
+                "travelX": 0,
+                "travelY": -5,
+                "color": "#FFFDF7",
+                "style": "waves",
+                "count": 4
+              }
+            ]
+          }
+        },
+        "obj_prato_raso": {
+          "id": "obj_prato_raso",
+          "kind": "object",
+          "views": {
+            "side": [
+              {
+                "id": "pr_s_base_apoiada",
+                "layer": "background",
+                "kind": "rect",
+                "x": -220,
+                "y": 70,
+                "w": 440,
+                "h": 20,
+                "rx": 4,
+                "fill": "#F9E5B4",
+                "stroke": "#7C4A2D",
+                "hatch": false
+              },
+              {
+                "id": "pr_s_corpo_prato",
+                "layer": "exterior",
+                "kind": "path",
+                "d": "M -210 10 C -200 50 -150 65 -100 65 L 100 65 C 150 65 200 50 210 10 C 180 30 130 40 0 40 C -130 40 -180 30 -210 10 Z",
+                "fill": "#FFFDF7",
+                "stroke": "#264653"
+              },
+              {
+                "id": "pr_s_borda_suave",
+                "layer": "exterior",
+                "kind": "ellipse",
+                "cx": 0,
+                "cy": 15,
+                "rx": 210,
+                "ry": 20,
+                "fill": "#F8F5EE",
+                "stroke": "#2A9D8F"
+              }
+            ],
+            "top": [
+              {
+                "id": "pr_t_borda_externa",
+                "layer": "exterior",
+                "kind": "ellipse",
+                "cx": 0,
+                "cy": 0,
+                "rx": 230,
+                "ry": 140,
+                "fill": "#FFFDF7",
+                "stroke": "#264653"
+              },
+              {
+                "id": "pr_t_aba_interna",
+                "layer": "exterior",
+                "kind": "ellipse",
+                "cx": 0,
+                "cy": 0,
+                "rx": 185,
+                "ry": 105,
+                "fill": "#F8F5EE",
+                "stroke": "#2A9D8F"
+              },
+              {
+                "id": "pr_t_fundo_espelho",
+                "layer": "mechanics",
+                "kind": "ellipse",
+                "cx": 0,
+                "cy": 0,
+                "rx": 160,
+                "ry": 88,
+                "fill": "#7DD3FC",
+                "stroke": "#48A0F5"
+              }
+            ]
+          },
+          "states": {
+            "com_agua_rasa": [
+              {
+                "id": "st_ar_lamina_agua",
+                "layer": "foreground",
+                "kind": "ellipse",
+                "cx": 0,
+                "cy": 25,
+                "rx": 170,
+                "ry": 15,
+                "fill": "#7DD3FC"
+              },
+              {
+                "id": "st_ar_ondinhas",
+                "layer": "foreground",
+                "kind": "particles",
+                "x": 60,
+                "y": 300,
+                "spreadX": 100,
+                "travelX": 0,
+                "travelY": -4,
+                "color": "#FFFDF7",
+                "style": "waves",
+                "count": 5
+              },
+              {
+                "id": "st_ar_marcador_profundidade",
+                "layer": "foreground",
+                "kind": "arrow",
+                "x1": 40,
+                "y1": 260,
+                "x2": 40,
+                "y2": 260,
+                "color": "#2A9D8F",
+                "strokeWidth": 6,
+                "label": "Ideal: 1 a 2 cm de água!"
+              },
+              {
+                "id": "st_ar_selo_seguro",
+                "layer": "foreground",
+                "kind": "text",
+                "x": 90,
+                "y": 280,
+                "text": "SEGURO E CONFORTÁVEL",
+                "size": 22,
+                "color": "#2A9D8F",
+                "pillColor": "#FFFDF7"
+              }
+            ]
+          }
+        },
+        "char_calopsita": {
+          "id": "char_calopsita",
+          "kind": "character",
+          "views": {
+            "side": [
+              {
+                "id": "cal_side_tail",
+                "layer": "exterior",
+                "motion": "sway",
+                "pivotX": 5,
+                "pivotY": 50,
+                "kind": "polygon",
+                "points": [
+                  [
+                    -35,
+                    30
+                  ],
+                  [
+                    -85,
+                    75
+                  ],
+                  [
+                    -70,
+                    80
+                  ],
+                  [
+                    -20,
+                    42
+                  ]
+                ],
+                "fill": "#64748B",
+                "stroke": "#264653",
+                "hatch": false
+              },
+              {
+                "id": "cal_side_foot_back",
+                "layer": "exterior",
+                "kind": "path",
+                "d": "M -10 55 L -14 70 L -22 72 M -14 70 L -12 73",
+                "stroke": "#D9B791",
+                "strokeWidth": 3
+              },
+              {
+                "id": "cal_side_body",
+                "layer": "exterior",
+                "kind": "ellipse",
+                "cx": -8,
+                "cy": 16,
+                "rx": 34,
+                "ry": 40,
+                "fill": "#94A3B8",
+                "stroke": "#264653",
+                "rotation": -15
+              },
+              {
+                "id": "cal_side_belly",
+                "layer": "exterior",
+                "kind": "ellipse",
+                "cx": 4,
+                "cy": 22,
+                "rx": 22,
+                "ry": 28,
+                "fill": "#CBD5E1",
+                "stroke": "none"
+              },
+              {
+                "id": "cal_side_wing",
+                "layer": "exterior",
+                "motion": "flap",
+                "pivotX": 20,
+                "pivotY": 30,
+                "kind": "path",
+                "d": "M -12 -5 C 10 5, 12 35, -28 50 C -15 35, -5 20, -12 -5 Z",
+                "fill": "#64748B",
+                "stroke": "#264653",
+                "strokeWidth": 2
+              },
+              {
+                "id": "cal_side_wing_flash",
+                "layer": "exterior",
+                "kind": "path",
+                "d": "M -10 12 Q 2 20 -15 38",
+                "stroke": "#FFFDF7",
+                "strokeWidth": 4
+              },
+              {
+                "id": "cal_side_foot_front",
+                "layer": "exterior",
+                "kind": "path",
+                "d": "M 8 55 L 6 70 L -2 72 M 6 70 L 12 72",
+                "stroke": "#C68B59",
+                "strokeWidth": 3
+              },
+              {
+                "id": "cal_side_head",
+                "layer": "exterior",
+                "kind": "circle",
+                "cx": 10,
+                "cy": -42,
+                "r": 26,
+                "fill": "#FFE066",
+                "stroke": "#264653",
+                "hatch": false
+              },
+              {
+                "id": "cal_side_crest",
+                "layer": "exterior",
+                "motion": "sway",
+                "pivotX": 50,
+                "pivotY": 90,
+                "kind": "path",
+                "d": "M 5 -66 C 2 -85, -15 -95, -20 -92 C -10 -80, -2 -72, 8 -66 Z",
+                "fill": "#F4A261",
+                "stroke": "#264653",
+                "strokeWidth": 2
+              },
+              {
+                "id": "cal_side_crest_feather2",
+                "layer": "exterior",
+                "kind": "path",
+                "d": "M 10 -67 C 12 -82, 0 -90, -4 -88",
+                "stroke": "#FFE066",
+                "strokeWidth": 2
+              },
+              {
+                "id": "cal_side_cheek",
+                "layer": "foreground",
+                "kind": "circle",
+                "cx": 8,
+                "cy": -36,
+                "r": 9,
+                "fill": "#F4A261",
+                "stroke": "none",
+                "hatch": false
+              },
+              {
+                "id": "cal_side_beak",
+                "layer": "foreground",
+                "kind": "path",
+                "d": "M 28 -44 C 36 -42, 38 -34, 32 -30 L 25 -32 Z",
+                "fill": "#C68B59",
+                "stroke": "#264653",
+                "strokeWidth": 2
+              },
+              {
+                "id": "cal_side_eye",
+                "layer": "foreground",
+                "kind": "circle",
+                "cx": 20,
+                "cy": -46,
+                "r": 4.5,
+                "fill": "#264653",
+                "stroke": "none",
+                "hatch": false
+              },
+              {
+                "id": "cal_side_eye_shine",
+                "layer": "foreground",
+                "kind": "circle",
+                "cx": 21.5,
+                "cy": -47.5,
+                "r": 4,
+                "fill": "#FFFDF7",
+                "stroke": "none",
+                "hatch": false
+              }
+            ],
+            "front": [
+              {
+                "id": "cal_front_tail",
+                "layer": "exterior",
+                "kind": "polygon",
+                "points": [
+                  [
+                    -10,
+                    48
+                  ],
+                  [
+                    0,
+                    85
+                  ],
+                  [
+                    10,
+                    48
+                  ]
+                ],
+                "fill": "#64748B",
+                "stroke": "#264653",
+                "hatch": false
+              },
+              {
+                "id": "cal_front_foot_l",
+                "layer": "exterior",
+                "kind": "path",
+                "d": "M -16 56 L -16 70 L -24 72 M -16 70 L -10 72",
+                "stroke": "#C68B59",
+                "strokeWidth": 3
+              },
+              {
+                "id": "cal_front_foot_r",
+                "layer": "exterior",
+                "kind": "path",
+                "d": "M 16 56 L 16 70 L 10 72 M 16 70 L 24 72",
+                "stroke": "#C68B59",
+                "strokeWidth": 3
+              },
+              {
+                "id": "cal_front_body",
+                "layer": "exterior",
+                "kind": "ellipse",
+                "cx": 0,
+                "cy": 18,
+                "rx": 36,
+                "ry": 42,
+                "fill": "#94A3B8",
+                "stroke": "#264653"
+              },
+              {
+                "id": "cal_front_belly",
+                "layer": "exterior",
+                "kind": "ellipse",
+                "cx": 0,
+                "cy": 22,
+                "rx": 24,
+                "ry": 32,
+                "fill": "#CBD5E1",
+                "stroke": "none"
+              },
+              {
+                "id": "cal_front_wing_l",
+                "layer": "exterior",
+                "motion": "flap",
+                "pivotX": -32,
+                "pivotY": -2,
+                "kind": "path",
+                "d": "M -32 -2 C -46 15, -42 42, -26 50 C -34 38, -36 16, -32 -2 Z",
+                "fill": "#64748B",
+                "stroke": "#264653",
+                "strokeWidth": 2
+              },
+              {
+                "id": "cal_front_wing_r",
+                "layer": "exterior",
+                "motion": "flap",
+                "pivotX": 32,
+                "pivotY": -2,
+                "kind": "path",
+                "d": "M 32 -2 C 46 15, 42 42, 26 50 C 34 38, 36 16, 32 -2 Z",
+                "fill": "#64748B",
+                "stroke": "#264653",
+                "strokeWidth": 2
+              },
+              {
+                "id": "cal_front_head",
+                "layer": "exterior",
+                "kind": "circle",
+                "cx": 0,
+                "cy": -42,
+                "r": 27,
+                "fill": "#FFE066",
+                "stroke": "#264653",
+                "hatch": false
+              },
+              {
+                "id": "cal_front_crest",
+                "layer": "exterior",
+                "motion": "sway",
+                "kind": "path",
+                "d": "M -4 -68 C -6 -88, 0 -96, 0 -96 C 0 -96, 6 -88, 4 -68 Z",
+                "fill": "#F4A261",
+                "stroke": "#264653",
+                "strokeWidth": 2
+              },
+              {
+                "id": "cal_front_cheek_l",
+                "layer": "foreground",
+                "kind": "circle",
+                "cx": -18,
+                "cy": -38,
+                "r": 8,
+                "fill": "#F4A261",
+                "stroke": "none",
+                "hatch": false
+              },
+              {
+                "id": "cal_front_cheek_r",
+                "layer": "foreground",
+                "kind": "circle",
+                "cx": 18,
+                "cy": -38,
+                "r": 8,
+                "fill": "#F4A261",
+                "stroke": "none",
+                "hatch": false
+              },
+              {
+                "id": "cal_front_beak",
+                "layer": "foreground",
+                "kind": "path",
+                "d": "M -6 -40 Q 0 -30 6 -40 Q 0 -44 -6 -40 Z",
+                "fill": "#C68B59",
+                "stroke": "#264653",
+                "strokeWidth": 2
+              },
+              {
+                "id": "cal_front_eye_l",
+                "layer": "foreground",
+                "kind": "circle",
+                "cx": -11,
+                "cy": -47,
+                "r": 4,
+                "fill": "#264653",
+                "stroke": "none",
+                "hatch": false
+              },
+              {
+                "id": "cal_front_eye_r",
+                "layer": "foreground",
+                "kind": "circle",
+                "cx": 11,
+                "cy": -47,
+                "r": 4,
+                "fill": "#264653",
+                "stroke": "none",
+                "hatch": false
+              }
+            ]
+          },
+          "states": {
+            "normal": [
+              {
+                "id": "st_norm_beak_smile",
+                "layer": "foreground",
+                "kind": "line",
+                "x1": -2,
+                "y1": -36,
+                "x2": 2,
+                "y2": -36,
+                "stroke": "#264653",
+                "strokeWidth": 1.5,
+                "dashed": false
+              }
+            ],
+            "assustada": [
+              {
+                "id": "st_scared_crest_high",
+                "layer": "foreground",
+                "kind": "path",
+                "d": "M -2 -70 L 0 -105 L 4 -70 Z",
+                "fill": "#F4A261",
+                "stroke": "#264653",
+                "strokeWidth": 2
+              },
+              {
+                "id": "st_scared_eye_white_l",
+                "layer": "foreground",
+                "kind": "circle",
+                "cx": -11,
+                "cy": -47,
+                "r": 6.5,
+                "fill": "#FFFDF7",
+                "stroke": "#264653",
+                "hatch": false
+              },
+              {
+                "id": "st_scared_pupil_l",
+                "layer": "foreground",
+                "kind": "circle",
+                "cx": -11,
+                "cy": -47,
+                "r": 4,
+                "fill": "#264653",
+                "hatch": false
+              },
+              {
+                "id": "st_scared_tremor_1",
+                "layer": "foreground",
+                "kind": "line",
+                "x1": 38,
+                "y1": -55,
+                "x2": 45,
+                "y2": -52,
+                "stroke": "#264653",
+                "strokeWidth": 2,
+                "dashed": false
+              },
+              {
+                "id": "st_scared_tremor_2",
+                "layer": "foreground",
+                "kind": "line",
+                "x1": 40,
+                "y1": -42,
+                "x2": 48,
+                "y2": -40,
+                "stroke": "#264653",
+                "strokeWidth": 2,
+                "dashed": false
+              }
+            ],
+            "em_risco": [
+              {
+                "id": "st_risk_crest_flat",
+                "layer": "foreground",
+                "kind": "path",
+                "d": "M -6 -64 Q -20 -60 -28 -56",
+                "stroke": "#264653",
+                "strokeWidth": 4
+              },
+              {
+                "id": "st_risk_shiver_l",
+                "layer": "foreground",
+                "kind": "path",
+                "d": "M -46 10 Q -52 16 -46 22",
+                "stroke": "#2A9D8F",
+                "strokeWidth": 2
+              },
+              {
+                "id": "st_risk_shiver_r",
+                "layer": "foreground",
+                "kind": "path",
+                "d": "M 46 10 Q 52 16 46 22",
+                "stroke": "#2A9D8F",
+                "strokeWidth": 2
+              },
+              {
+                "id": "st_risk_warning_mark",
+                "layer": "foreground",
+                "kind": "text",
+                "x": 80,
+                "y": 280,
+                "text": "!",
+                "size": 32,
+                "color": "#FF6B4A"
+              }
+            ],
+            "feliz_limpa": [
+              {
+                "id": "st_clean_crest_relaxed",
+                "layer": "foreground",
+                "kind": "path",
+                "d": "M 0 -68 Q 6 -82 14 -78",
+                "stroke": "#F4A261",
+                "strokeWidth": 4
+              },
+              {
+                "id": "st_clean_eye_happy_l",
+                "layer": "foreground",
+                "kind": "path",
+                "d": "M -15 -46 Q -11 -51 -7 -46",
+                "stroke": "#264653",
+                "strokeWidth": 2.5
+              },
+              {
+                "id": "st_clean_eye_happy_r",
+                "layer": "foreground",
+                "kind": "path",
+                "d": "M 7 -46 Q 11 -51 15 -46",
+                "stroke": "#264653",
+                "strokeWidth": 2.5
+              },
+              {
+                "id": "st_clean_droplets",
+                "layer": "foreground",
+                "kind": "particles",
+                "x": 60,
+                "y": 300,
+                "spreadX": 50,
+                "travelX": 0,
+                "travelY": -25,
+                "color": "#7DD3FC",
+                "style": "drops",
+                "count": 5
+              },
+              {
+                "id": "st_clean_sparkle_1",
+                "layer": "foreground",
+                "kind": "path",
+                "d": "M 32 -60 L 35 -52 L 43 -50 L 35 -47 L 32 -39 L 29 -47 L 21 -50 L 29 -52 Z",
+                "fill": "#2A9D8F",
+                "stroke": "none"
+              },
+              {
+                "id": "st_clean_sparkle_2",
+                "layer": "foreground",
+                "kind": "path",
+                "d": "-36 -30 L -34 -25 L -29 -23 L -34 -21 L -36 -16 L -38 -21 L -43 -23 L -38 -25 Z",
+                "fill": "#FFE066",
+                "stroke": "none"
+              }
+            ]
+          }
+        }
+      },
+      "elements": [
+        {
+          "id": "elem_gota_duvida",
+          "layer": "foreground",
+          "visibleInScenes": [
+            "scene_01"
+          ],
+          "kind": "circle",
+          "cx": 560,
+          "cy": 680,
+          "r": 18,
+          "fill": "#7DD3FC",
+          "stroke": "#2E86DE",
+          "hatch": false
+        },
+        {
+          "id": "elem_fluxo_torneira",
+          "layer": "foreground",
+          "visibleInScenes": [
+            "scene_02"
+          ],
+          "kind": "particles",
+          "x": 620,
+          "y": 700,
+          "spreadX": 15,
+          "travelX": 0,
+          "travelY": 160,
+          "color": "#48A0F5",
+          "style": "drops",
+          "flowId": "fluxo_agua_forte",
+          "count": 6
+        },
+        {
+          "id": "elem_zoom_narinas",
+          "layer": "foreground",
+          "visibleInScenes": [
+            "scene_03"
+          ],
+          "kind": "zoomInset",
+          "cx": 765,
+          "cy": 506,
+          "r": 115,
+          "anchorX": 560,
+          "anchorY": 800,
+          "title": "Entrada de Água",
+          "bgColor": "#FFFDF7",
+          "elements": [
+            {
+              "id": "zoom_bico",
+              "layer": "foreground",
+              "kind": "polygon",
+              "points": [
+                [
+                  745,
+                  516
+                ],
+                [
+                  785,
+                  516
+                ],
+                [
+                  765,
+                  546
+                ]
+              ],
+              "fill": "#F4A261",
+              "hatch": false
+            },
+            {
+              "id": "zoom_narina",
+              "layer": "foreground",
+              "kind": "circle",
+              "cx": 765,
+              "cy": 491,
+              "r": 10,
+              "fill": "#EF476F",
+              "hatch": false
+            },
+            {
+              "id": "zoom_gota_perigo",
+              "layer": "foreground",
+              "kind": "circle",
+              "cx": 765,
+              "cy": 481,
+              "r": 7,
+              "fill": "#2E86DE",
+              "hatch": false
+            }
+          ]
+        },
+        {
+          "id": "elem_alerta_altura",
+          "layer": "foreground",
+          "visibleInScenes": [
+            "scene_05"
+          ],
+          "kind": "arrow",
+          "x1": 680,
+          "y1": 840,
+          "x2": 680,
+          "y2": 920,
+          "color": "#EF476F",
+          "strokeWidth": 6,
+          "label": "Profundo Destaque"
+        },
+        {
+          "id": "elem_medida_2cm",
+          "layer": "foreground",
+          "visibleInScenes": [
+            "scene_06"
+          ],
+          "kind": "text",
+          "x": 560,
+          "y": 633,
+          "text": "Ideal: 2 cm de água",
+          "size": 24,
+          "color": "#2A9D8F",
+          "pillColor": "#FFFDF7"
+        },
+        {
+          "id": "elem_respingos_festa",
+          "layer": "foreground",
+          "visibleInScenes": [
+            "scene_07"
+          ],
+          "kind": "particles",
+          "x": 560,
+          "y": 820,
+          "spreadX": 140,
+          "travelX": 0,
+          "travelY": -90,
+          "color": "#7DD3FC",
+          "style": "drops",
+          "flowId": "fluxo_respingos",
+          "count": 6
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "scene_01",
+      "title": "1. O Dilema do Banho",
+      "narration": "Seu pássaro precisa de banho, mas jogar água nele como fazemos com cachorros pode ser desastroso.",
+      "voiceStyle": "Curioso e direto",
+      "paddingSec": 0.45,
+      "camera": {
+        "x": 560,
+        "y": 880,
+        "zoom": 1
+      },
+      "cutawayProgress": 0,
+      "mood": "day",
+      "narrativePhase": "problem",
+      "outcome": "fail",
+      "activeStates": {
+        "metodo_banho": "nenhum",
+        "estado_ave": "normal",
+        "horario_luz": "manha"
+      },
+      "instances": [
+        {
+          "id": "inst_scenery_01",
+          "ref": "scenery_sala_janela",
+          "view": "day",
+          "x": 540,
+          "y": 960,
+          "scale": 1
+        },
+        {
+          "id": "inst_char_01",
+          "ref": "char_calopsita",
+          "view": "side",
+          "state": "normal",
+          "x": 560,
+          "y": 800,
+          "scale": 1
+        }
+      ],
+      "professor": {
+        "visible": true,
+        "x": 190,
+        "y": 1395,
+        "scale": 0.95,
+        "pose": "presenting",
+        "expression": "curious"
+      },
+      "activeFlows": [],
+      "visibleLabels": [],
+      "highlights": [],
+      "showQuestionMarks": false,
+      "beats": [
+        {
+          "id": "b_1_1",
+          "atWord": "desastroso.",
+          "atProgress": 0.35,
+          "action": "showQuestionMarks",
+          "target": ""
+        }
+      ]
+    },
+    {
+      "id": "scene_02",
+      "title": "2. Tentativa: Torneira Direta",
+      "narration": "A primeira ideia comum é colocar a ave direto embaixo da torneira aberta da pia.",
+      "voiceStyle": "Propositivo",
+      "paddingSec": 0.45,
+      "camera": {
+        "x": 560,
+        "y": 880,
+        "zoom": 1.12
+      },
+      "cutawayProgress": 0,
+      "mood": "day",
+      "narrativePhase": "attempt",
+      "outcome": "partial",
+      "activeStates": {
+        "metodo_banho": "torneira_direta",
+        "estado_ave": "normal",
+        "horario_luz": "manha"
+      },
+      "instances": [
+        {
+          "id": "inst_scenery_02",
+          "ref": "scenery_sala_janela",
+          "view": "day",
+          "x": 540,
+          "y": 960,
+          "scale": 1
+        },
+        {
+          "id": "inst_torneira_02",
+          "ref": "obj_torneira",
+          "view": "side",
+          "state": "aberta",
+          "x": 620,
+          "y": 680,
+          "scale": 1
+        },
+        {
+          "id": "inst_char_02",
+          "ref": "char_calopsita",
+          "view": "side",
+          "state": "normal",
+          "x": 460,
+          "y": 840,
+          "scale": 1
+        }
+      ],
+      "professor": {
+        "visible": true,
+        "x": 190,
+        "y": 1395,
+        "scale": 0.95,
+        "pose": "pointing_right",
+        "expression": "happy"
+      },
+      "activeFlows": [
+        "fluxo_agua_forte"
+      ],
+      "visibleLabels": [],
+      "highlights": [],
+      "showQuestionMarks": false,
+      "beats": [
+        {
+          "id": "auto_b_2",
+          "atWord": "direto",
+          "atProgress": 0.42,
+          "action": "highlight",
+          "target": "alvo_jato_direto"
+        }
+      ]
+    },
+    {
+      "id": "scene_03",
+      "title": "3. Falha: Pânico e Risco Respiratório",
+      "narration": "O jato forte causa pânico imediato e pode empurrar água direto para as narinas sensíveis.",
+      "voiceStyle": "Alerta e explicativo",
+      "paddingSec": 0.45,
+      "camera": {
+        "x": 560,
+        "y": 880,
+        "zoom": 1.18
+      },
+      "cutawayProgress": 0,
+      "mood": "day",
+      "narrativePhase": "why",
+      "outcome": "fail",
+      "activeStates": {
+        "metodo_banho": "torneira_direta",
+        "estado_ave": "assustada",
+        "horario_luz": "manha"
+      },
+      "instances": [
+        {
+          "id": "inst_scenery_03",
+          "ref": "scenery_sala_janela",
+          "view": "day",
+          "x": 540,
+          "y": 960,
+          "scale": 1
+        },
+        {
+          "id": "inst_torneira_03",
+          "ref": "obj_torneira",
+          "view": "side",
+          "state": "aberta",
+          "x": 620,
+          "y": 650,
+          "scale": 1
+        },
+        {
+          "id": "inst_char_03",
+          "ref": "char_calopsita",
+          "view": "front",
+          "state": "assustada",
+          "x": 560,
+          "y": 820,
+          "scale": 1.1
+        }
+      ],
+      "professor": {
+        "visible": true,
+        "x": 190,
+        "y": 1395,
+        "scale": 0.95,
+        "pose": "surprised",
+        "expression": "surprised"
+      },
+      "activeFlows": [],
+      "visibleLabels": [],
+      "highlights": [],
+      "showQuestionMarks": false,
+      "beats": [
+        {
+          "id": "auto_b_3",
+          "atWord": "jato",
+          "atProgress": 0.42,
+          "action": "highlight",
+          "target": "alvo_jato_direto"
+        }
+      ]
+    },
+    {
+      "id": "scene_04",
+      "title": "4. Tentativa: Tigela Funda ao Entardecer",
+      "narration": "Tentamos então deixar uma tigela funda cheia d’água na gaiola no fim da tarde.",
+      "voiceStyle": "Investigativo",
+      "paddingSec": 0.45,
+      "camera": {
+        "x": 560,
+        "y": 880,
+        "zoom": 1.08
+      },
+      "cutawayProgress": 0,
+      "mood": "day",
+      "narrativePhase": "attempt",
+      "outcome": "partial",
+      "activeStates": {
+        "metodo_banho": "tigela_funda",
+        "estado_ave": "normal",
+        "horario_luz": "fim_de_tarde"
+      },
+      "instances": [
+        {
+          "id": "inst_scenery_04",
+          "ref": "scenery_sala_janela",
+          "view": "day",
+          "x": 540,
+          "y": 960,
+          "scale": 1
+        },
+        {
+          "id": "inst_tigela_04",
+          "ref": "obj_tigela_funda",
+          "view": "side",
+          "state": "cheia",
+          "x": 560,
+          "y": 880,
+          "scale": 1
+        },
+        {
+          "id": "inst_char_04",
+          "ref": "char_calopsita",
+          "view": "side",
+          "state": "normal",
+          "x": 560,
+          "y": 750,
+          "scale": 1
+        }
+      ],
+      "professor": {
+        "visible": true,
+        "x": 190,
+        "y": 1395,
+        "scale": 0.95,
+        "pose": "thinking",
+        "expression": "curious"
+      },
+      "activeFlows": [],
+      "visibleLabels": [],
+      "highlights": [],
+      "showQuestionMarks": false,
+      "beats": [
+        {
+          "id": "auto_b_4",
+          "atWord": "d’água",
+          "atProgress": 0.42,
+          "action": "highlight",
+          "target": "alvo_nivel_perigoso"
+        }
+      ]
+    },
+    {
+      "id": "scene_05",
+      "title": "5. Falha Dupla: Afogamento e Frio",
+      "narration": "Alerta duplo: pote fundo gera risco de afogamento e banho tardio impede secagem, causando hipotermia.",
+      "voiceStyle": "Firme e instrutivo",
+      "paddingSec": 0.45,
+      "camera": {
+        "x": 560,
+        "y": 880,
+        "zoom": 1.15
+      },
+      "cutawayProgress": 1,
+      "mood": "day",
+      "narrativePhase": "why",
+      "outcome": "fail",
+      "activeStates": {
+        "metodo_banho": "tigela_funda",
+        "estado_ave": "em_risco",
+        "horario_luz": "fim_de_tarde"
+      },
+      "instances": [
+        {
+          "id": "inst_scenery_05",
+          "ref": "scenery_sala_janela",
+          "view": "day",
+          "x": 540,
+          "y": 960,
+          "scale": 1
+        },
+        {
+          "id": "inst_tigela_05",
+          "ref": "obj_tigela_funda",
+          "view": "cutaway",
+          "state": "cheia",
+          "x": 560,
+          "y": 880,
+          "scale": 1
+        },
+        {
+          "id": "inst_char_05",
+          "ref": "char_calopsita",
+          "view": "front",
+          "state": "em_risco",
+          "x": 560,
+          "y": 830,
+          "scale": 1
+        }
+      ],
+      "professor": {
+        "visible": true,
+        "x": 190,
+        "y": 1395,
+        "scale": 0.95,
+        "pose": "surprised",
+        "expression": "surprised"
+      },
+      "activeFlows": [],
+      "visibleLabels": [],
+      "highlights": [],
+      "showQuestionMarks": false,
+      "beats": [
+        {
+          "id": "auto_b_5",
+          "atWord": "banho",
+          "atProgress": 0.42,
+          "action": "highlight",
+          "target": "alvo_goticula"
+        }
+      ]
+    },
+    {
+      "id": "scene_06",
+      "title": "6. Ajuste: Banheira Rasa Matinal",
+      "narration": "O segredo é usar um prato raso com dois dedos de água morna pela manhã.",
+      "voiceStyle": "Entusiasmado e didático",
+      "paddingSec": 0.45,
+      "camera": {
+        "x": 560,
+        "y": 880,
+        "zoom": 1.1
+      },
+      "cutawayProgress": 0,
+      "mood": "day",
+      "narrativePhase": "refinement",
+      "outcome": "partial",
+      "activeStates": {
+        "metodo_banho": "prato_raso",
+        "estado_ave": "normal",
+        "horario_luz": "manha"
+      },
+      "instances": [
+        {
+          "id": "inst_scenery_06",
+          "ref": "scenery_sala_janela",
+          "view": "day",
+          "x": 540,
+          "y": 960,
+          "scale": 1
+        },
+        {
+          "id": "inst_prato_06",
+          "ref": "obj_prato_raso",
+          "view": "side",
+          "state": "com_agua_rasa",
+          "x": 560,
+          "y": 890,
+          "scale": 1
+        },
+        {
+          "id": "inst_char_06",
+          "ref": "char_calopsita",
+          "view": "side",
+          "state": "normal",
+          "x": 560,
+          "y": 790,
+          "scale": 1
+        }
+      ],
+      "professor": {
+        "visible": true,
+        "x": 190,
+        "y": 1395,
+        "scale": 0.95,
+        "pose": "pointing_up",
+        "expression": "happy"
+      },
+      "activeFlows": [],
+      "visibleLabels": [],
+      "highlights": [],
+      "showQuestionMarks": false,
+      "beats": [
+        {
+          "id": "auto_b_6",
+          "atWord": "água",
+          "atProgress": 0.42,
+          "action": "highlight",
+          "target": "alvo_nivel_perigoso"
+        }
+      ]
+    },
+    {
+      "id": "scene_07",
+      "title": "7. Solução: Banho Seguro e Voluntário",
+      "narration": "A ave entra sozinha, bate as asas com confiança e seca suas penas sob a luz natural.",
+      "voiceStyle": "Alegre e conclusivo",
+      "paddingSec": 0.7,
+      "camera": {
+        "x": 560,
+        "y": 880,
+        "zoom": 1
+      },
+      "cutawayProgress": 0,
+      "mood": "day",
+      "narrativePhase": "solution",
+      "outcome": "success",
+      "activeStates": {
+        "metodo_banho": "prato_raso",
+        "estado_ave": "feliz_limpa",
+        "horario_luz": "manha"
+      },
+      "instances": [
+        {
+          "id": "inst_scenery_07",
+          "ref": "scenery_sala_janela",
+          "view": "day",
+          "x": 540,
+          "y": 960,
+          "scale": 1
+        },
+        {
+          "id": "inst_prato_07",
+          "ref": "obj_prato_raso",
+          "view": "top",
+          "state": "com_agua_rasa",
+          "x": 560,
+          "y": 900,
+          "scale": 1
+        },
+        {
+          "id": "inst_char_07",
+          "ref": "char_calopsita",
+          "view": "front",
+          "state": "feliz_limpa",
+          "x": 560,
+          "y": 810,
+          "scale": 1.05
+        }
+      ],
+      "professor": {
+        "visible": true,
+        "x": 190,
+        "y": 1395,
+        "scale": 0.95,
+        "pose": "celebrating",
+        "expression": "proud"
+      },
+      "activeFlows": [
+        "fluxo_respingos"
+      ],
+      "visibleLabels": [],
+      "highlights": [],
+      "showQuestionMarks": false,
+      "beats": [
+        {
+          "id": "auto_b_7",
+          "atWord": "asas",
+          "atProgress": 0.42,
+          "action": "highlight",
+          "target": "alvo_goticula"
+        }
+      ]
+    }
+  ]
+}

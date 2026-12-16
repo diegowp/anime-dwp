@@ -1,0 +1,4002 @@
+{
+  "id": "banho-correto-para-aves-de-gaiola-fjk9",
+  "meta": {
+    "title": "Banho Correto para Aves de Gaiola",
+    "topic": "explique a forma correta de oferecer o banho para aves criadas em cativeiro.",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920,
+    "narrativeFormat": "iterative-refinement",
+    "targetDurationSec": 75,
+    "voice": {
+      "model": "gemini-3.8-flash-tts",
+      "voiceName": "Fenrir",
+      "style": "Didático, curioso, leve e visual"
+    },
+    "audioDesign": {
+      "bgmTrack": "curious",
+      "bgmVolume": 0.16,
+      "autoDucking": true,
+      "enableSfx": true,
+      "sfxVolume": 0.32
+    }
+  },
+  "world": {
+    "template": "declarative-dsl",
+    "theme": "paper-warm",
+    "captionStyle": "notebook-pill",
+    "badgeText": "Manejo Seguro",
+    "declarative": {
+      "backdropColor": "#F7F5EE",
+      "flows": [
+        {
+          "id": "fluxo_jato_pressao",
+          "label": "Jato invasivo"
+        },
+        {
+          "id": "fluxo_banho_feliz",
+          "label": "Gotículas de banho"
+        }
+      ],
+      "targets": {
+        "alvo_calopsita": {
+          "label": "Calopsita",
+          "cx": 560,
+          "cy": 840,
+          "rx": 80,
+          "ry": 90,
+          "labelX": 560,
+          "labelY": 720,
+          "color": "#F9E5B4"
+        },
+        "alvo_borrifador": {
+          "label": "Jato direto",
+          "cx": 370,
+          "cy": 840,
+          "rx": 65,
+          "ry": 80,
+          "labelX": 370,
+          "labelY": 730,
+          "color": "#7DD3FC"
+        },
+        "alvo_tigela_funda": {
+          "label": "Tigela funda",
+          "cx": 470,
+          "cy": 870,
+          "rx": 90,
+          "ry": 75,
+          "labelX": 470,
+          "labelY": 750,
+          "color": "#CBD5E1"
+        },
+        "alvo_banheira_rasa": {
+          "label": "Banheira rasa",
+          "cx": 530,
+          "cy": 900,
+          "rx": 120,
+          "ry": 55,
+          "labelX": 530,
+          "labelY": 810,
+          "color": "#A3DE83"
+        }
+      },
+      "stateGroups": {
+        "banheira_tipo": [
+          "nenhuma",
+          "borrifador_direto",
+          "tigela_funda",
+          "banheira_rasa"
+        ],
+        "estado_ave": [
+          "suja_curiosa",
+          "assustada",
+          "insegura",
+          "feliz_banhando"
+        ],
+        "horario_clima": [
+          "dia_neutro",
+          "tarde_fria",
+          "manha_solar"
+        ]
+      },
+      "prefabs": {
+        "scenery_sala_pet": {
+          "id": "scenery_sala_pet",
+          "kind": "scenery",
+          "surfaces": {
+            "mesa": {
+              "y": 980,
+              "minX": 220,
+              "maxX": 880
+            }
+          },
+          "views": {
+            "day": [
+              {
+                "id": "bg_wall",
+                "layer": "background",
+                "kind": "rect",
+                "x": 0,
+                "y": 0,
+                "w": 1080,
+                "h": 1920,
+                "rx": 10,
+                "fill": "#F7F5EE",
+                "stroke": "none",
+                "hatch": false
+              },
+              {
+                "id": "bg_floor",
+                "layer": "background",
+                "kind": "rect",
+                "x": 0,
+                "y": 1260,
+                "w": 1080,
+                "h": 660,
+                "rx": 10,
+                "fill": "#ECE6D8",
+                "stroke": "none",
+                "hatch": false
+              },
+              {
+                "id": "bg_baseboard",
+                "layer": "background",
+                "kind": "rect",
+                "x": 0,
+                "y": 1240,
+                "w": 1080,
+                "h": 20,
+                "rx": 10,
+                "fill": "#D9CFC1",
+                "stroke": "none",
+                "hatch": false
+              },
+              {
+                "id": "win_frame_outer",
+                "layer": "background",
+                "kind": "rect",
+                "x": 280,
+                "y": 290,
+                "w": 520,
+                "h": 430,
+                "rx": 16,
+                "fill": "#E2E8F0",
+                "stroke": "#CBD5E1",
+                "hatch": false
+              },
+              {
+                "id": "win_sky",
+                "layer": "background",
+                "kind": "rect",
+                "x": 295,
+                "y": 305,
+                "w": 490,
+                "h": 400,
+                "rx": 10,
+                "fill": "#DCEFFB",
+                "stroke": "none",
+                "hatch": false
+              },
+              {
+                "id": "win_sun",
+                "layer": "background",
+                "kind": "circle",
+                "cx": 370,
+                "cy": 370,
+                "r": 36,
+                "fill": "#F5A623",
+                "stroke": "none",
+                "hatch": false
+              },
+              {
+                "id": "win_cloud_1",
+                "layer": "background",
+                "kind": "ellipse",
+                "cx": 640,
+                "cy": 390,
+                "rx": 50,
+                "ry": 22,
+                "fill": "#FFFDF7",
+                "stroke": "none"
+              },
+              {
+                "id": "win_cloud_2",
+                "layer": "background",
+                "kind": "ellipse",
+                "cx": 670,
+                "cy": 380,
+                "rx": 35,
+                "ry": 20,
+                "fill": "#FFFDF7",
+                "stroke": "none"
+              },
+              {
+                "id": "win_trees",
+                "layer": "background",
+                "kind": "ellipse",
+                "cx": 540,
+                "cy": 690,
+                "rx": 250,
+                "ry": 55,
+                "fill": "#7ED321",
+                "stroke": "none"
+              },
+              {
+                "id": "win_divider_v",
+                "layer": "background",
+                "kind": "line",
+                "x1": 540,
+                "y1": 305,
+                "x2": 540,
+                "y2": 705,
+                "stroke": "#FFFDF7",
+                "strokeWidth": 8,
+                "dashed": false
+              },
+              {
+                "id": "win_divider_h",
+                "layer": "background",
+                "kind": "line",
+                "x1": 295,
+                "y1": 500,
+                "x2": 785,
+                "y2": 500,
+                "stroke": "#FFFDF7",
+                "strokeWidth": 8,
+                "dashed": false
+              },
+              {
+                "id": "sun_beam",
+                "layer": "background",
+                "kind": "polygon",
+                "points": [
+                  [
+                    350,
+                    705
+                  ],
+                  [
+                    730,
+                    705
+                  ],
+                  [
+                    920,
+                    1260
+                  ],
+                  [
+                    160,
+                    1260
+                  ]
+                ],
+                "fill": "#FFF9E6",
+                "stroke": "none",
+                "hatch": false
+              },
+              {
+                "id": "plant_pot",
+                "layer": "background",
+                "kind": "polygon",
+                "points": [
+                  [
+                    870,
+                    880
+                  ],
+                  [
+                    930,
+                    880
+                  ],
+                  [
+                    915,
+                    980
+                  ],
+                  [
+                    885,
+                    980
+                  ]
+                ],
+                "fill": "#C68B59",
+                "stroke": "#7C4A2D",
+                "hatch": false
+              },
+              {
+                "id": "plant_leaf_1",
+                "layer": "background",
+                "kind": "ellipse",
+                "cx": 875,
+                "cy": 840,
+                "rx": 30,
+                "ry": 50,
+                "fill": "#7ED321",
+                "stroke": "#2A9D8F",
+                "rotation": -25
+              },
+              {
+                "id": "plant_leaf_2",
+                "layer": "background",
+                "kind": "ellipse",
+                "cx": 920,
+                "cy": 830,
+                "rx": 28,
+                "ry": 55,
+                "fill": "#2A9D8F",
+                "stroke": "#7ED321",
+                "rotation": 20
+              },
+              {
+                "id": "table_shadow",
+                "layer": "background",
+                "kind": "ellipse",
+                "cx": 550,
+                "cy": 1275,
+                "rx": 360,
+                "ry": 30,
+                "fill": "#D2C7B8",
+                "stroke": "none"
+              },
+              {
+                "id": "table_leg_left",
+                "layer": "background",
+                "kind": "rect",
+                "x": 260,
+                "y": 1010,
+                "w": 36,
+                "h": 260,
+                "rx": 4,
+                "fill": "#7C4A2D",
+                "stroke": "none",
+                "hatch": false
+              },
+              {
+                "id": "table_leg_right",
+                "layer": "background",
+                "kind": "rect",
+                "x": 800,
+                "y": 1010,
+                "w": 36,
+                "h": 260,
+                "rx": 4,
+                "fill": "#7C4A2D",
+                "stroke": "none",
+                "hatch": false
+              },
+              {
+                "id": "table_apron",
+                "layer": "background",
+                "kind": "rect",
+                "x": 230,
+                "y": 1010,
+                "w": 640,
+                "h": 30,
+                "rx": 10,
+                "fill": "#C68B59",
+                "stroke": "none",
+                "hatch": false
+              },
+              {
+                "id": "table_top",
+                "layer": "background",
+                "kind": "rect",
+                "x": 210,
+                "y": 970,
+                "w": 680,
+                "h": 40,
+                "rx": 6,
+                "fill": "#D9B791",
+                "stroke": "#7C4A2D",
+                "hatch": false
+              },
+              {
+                "id": "table_wood_grain",
+                "layer": "background",
+                "kind": "line",
+                "x1": 240,
+                "y1": 990,
+                "x2": 860,
+                "y2": 990,
+                "stroke": "#C68B59",
+                "strokeWidth": 2,
+                "dashed": false
+              },
+              {
+                "id": "perch_stand_base",
+                "layer": "background",
+                "kind": "ellipse",
+                "cx": 760,
+                "cy": 970,
+                "rx": 45,
+                "ry": 10,
+                "fill": "#C68B59",
+                "stroke": "#7C4A2D"
+              },
+              {
+                "id": "perch_stand_post",
+                "layer": "background",
+                "kind": "rect",
+                "x": 755,
+                "y": 820,
+                "w": 10,
+                "h": 150,
+                "rx": 3,
+                "fill": "#7C4A2D",
+                "stroke": "none",
+                "hatch": false
+              },
+              {
+                "id": "perch_bar",
+                "layer": "background",
+                "kind": "rect",
+                "x": 700,
+                "y": 815,
+                "w": 120,
+                "h": 14,
+                "rx": 7,
+                "fill": "#D9B791",
+                "stroke": "#7C4A2D",
+                "hatch": false
+              }
+            ]
+          }
+        },
+        "obj_borrifador": {
+          "id": "obj_borrifador",
+          "kind": "object",
+          "baseY": 140,
+          "surfaces": {
+            "topo_alca": {
+              "y": -80,
+              "minX": -45,
+              "maxX": 15
+            }
+          },
+          "views": {
+            "side": [
+              {
+                "id": "borrifador_sombra_base",
+                "layer": "background",
+                "kind": "ellipse",
+                "cx": 0,
+                "cy": 138,
+                "rx": 58,
+                "ry": 12,
+                "fill": "rgba(44,62,80,0.12)",
+                "stroke": "none"
+              },
+              {
+                "id": "borrifador_corpo_garrafa",
+                "layer": "exterior",
+                "kind": "path",
+                "d": "M -48 135 C -54 135 -56 80 -42 20 C -36 -10 -22 -35 -18 -55 L 18 -55 C 22 -35 36 -10 42 20 C 56 80 54 135 48 135 Z",
+                "fill": "#EBF4FB",
+                "stroke": "#2E86DE",
+                "strokeWidth": 3
+              },
+              {
+                "id": "borrifador_liquido_interno",
+                "layer": "interior",
+                "kind": "path",
+                "d": "M -46 130 C -52 90 -45 50 -36 25 Q 0 20 36 25 C 45 50 52 90 46 130 Z",
+                "fill": "#7DD3FC",
+                "stroke": "none"
+              },
+              {
+                "id": "borrifador_linha_dagua",
+                "layer": "interior",
+                "kind": "path",
+                "d": "M -36 25 Q -18 30 0 25 Q 18 20 36 25",
+                "fill": "none",
+                "stroke": "#4A90E2",
+                "strokeWidth": 2
+              },
+              {
+                "id": "borrifador_tubo_pescador",
+                "layer": "mechanics",
+                "kind": "line",
+                "x1": 2,
+                "y1": -55,
+                "x2": 6,
+                "y2": 128,
+                "stroke": "#94A3B8",
+                "strokeWidth": 3,
+                "dashed": false
+              },
+              {
+                "id": "borrifador_rosca_gargalo",
+                "layer": "exterior",
+                "kind": "rect",
+                "x": -22,
+                "y": -65,
+                "w": 44,
+                "h": 12,
+                "rx": 2,
+                "fill": "#4A90E2",
+                "stroke": "#2E86DE",
+                "strokeWidth": 2,
+                "hatch": false
+              },
+              {
+                "id": "borrifador_cabecote_corpo",
+                "layer": "exterior",
+                "kind": "path",
+                "d": "M -20 -65 L -16 -102 C -16 -112 -5 -118 15 -115 L 48 -110 C 58 -108 62 -100 62 -92 L 62 -82 C 62 -75 52 -74 44 -74 L 14 -74 L 14 -65 Z",
+                "fill": "#4A90E2",
+                "stroke": "#1E3A8A",
+                "strokeWidth": 3
+              },
+              {
+                "id": "borrifador_bico_spray",
+                "layer": "exterior",
+                "kind": "polygon",
+                "points": [
+                  [
+                    48,
+                    -102
+                  ],
+                  [
+                    74,
+                    -98
+                  ],
+                  [
+                    74,
+                    -86
+                  ],
+                  [
+                    48,
+                    -82
+                  ]
+                ],
+                "fill": "#F5A623",
+                "stroke": "#B45309",
+                "strokeWidth": 2,
+                "hatch": false
+              },
+              {
+                "id": "borrifador_orificio_bico",
+                "layer": "foreground",
+                "kind": "circle",
+                "cx": 74,
+                "cy": -92,
+                "r": 4,
+                "fill": "#1E293B",
+                "stroke": "none",
+                "hatch": false
+              },
+              {
+                "id": "borrifador_gatilho",
+                "layer": "exterior",
+                "kind": "path",
+                "d": "M 22 -72 C 30 -58 35 -38 32 -18 C 30 -12 25 -10 20 -15 C 16 -32 14 -52 14 -70 Z",
+                "fill": "#F5A623",
+                "stroke": "#B45309",
+                "strokeWidth": 2.5
+              },
+              {
+                "id": "borrifador_brilho_lateral",
+                "layer": "foreground",
+                "kind": "path",
+                "d": "M -38 115 C -46 75 -35 20 -24 -20",
+                "fill": "none",
+                "stroke": "rgba(255,255,255,0.7)",
+                "strokeWidth": 3
+              }
+            ]
+          },
+          "states": {
+            "ativo": [
+              {
+                "id": "spray_gotas_leque",
+                "layer": "foreground",
+                "motion": "pulse",
+                "pivotX": 0.5,
+                "pivotY": 0.5,
+                "kind": "particles",
+                "x": 82,
+                "y": 300,
+                "spreadX": 60,
+                "travelX": 110,
+                "travelY": -35,
+                "color": "#7DD3FC",
+                "style": "drops",
+                "flowId": "flow_spray_nevoa",
+                "count": 6
+              },
+              {
+                "id": "spray_nevoa_arco1",
+                "layer": "foreground",
+                "kind": "path",
+                "d": "M 95 -110 Q 140 -105 185 -125",
+                "fill": "none",
+                "stroke": "rgba(125,211,252,0.65)",
+                "strokeWidth": 2
+              },
+              {
+                "id": "spray_nevoa_arco2",
+                "layer": "foreground",
+                "kind": "path",
+                "d": "M 90 -92 Q 150 -92 205 -96",
+                "fill": "none",
+                "stroke": "rgba(125,211,252,0.8)",
+                "strokeWidth": 2.5
+              },
+              {
+                "id": "spray_nevoa_arco3",
+                "layer": "foreground",
+                "kind": "path",
+                "d": "M 95 -74 Q 145 -78 190 -65",
+                "fill": "none",
+                "stroke": "rgba(125,211,252,0.65)",
+                "strokeWidth": 2
+              }
+            ]
+          }
+        },
+        "obj_tigela_funda": {
+          "id": "obj_tigela_funda",
+          "kind": "object",
+          "baseY": 110,
+          "surfaces": {
+            "borda_topo": {
+              "y": -65,
+              "minX": -95,
+              "maxX": 95
+            },
+            "superficie_agua": {
+              "y": -35,
+              "minX": -82,
+              "maxX": 82
+            },
+            "fundo_fundo": {
+              "y": 95,
+              "minX": -55,
+              "maxX": 55
+            }
+          },
+          "views": {
+            "side": [
+              {
+                "id": "tigela_sombra_mesa",
+                "layer": "background",
+                "kind": "ellipse",
+                "cx": 0,
+                "cy": 108,
+                "rx": 105,
+                "ry": 18,
+                "fill": "rgba(44,62,80,0.14)",
+                "stroke": "none"
+              },
+              {
+                "id": "tigela_corpo_ceramica",
+                "layer": "exterior",
+                "kind": "path",
+                "d": "M -96 -65 C -102 10 -84 95 -58 105 L 58 105 C 84 95 102 10 96 -65 Z",
+                "fill": "#CBD5E1",
+                "stroke": "#475569",
+                "strokeWidth": 3.5
+              },
+              {
+                "id": "tigela_anel_base",
+                "layer": "exterior",
+                "kind": "rect",
+                "x": -52,
+                "y": 102,
+                "w": 104,
+                "h": 8,
+                "rx": 4,
+                "fill": "#94A3B8",
+                "stroke": "#475569",
+                "strokeWidth": 2,
+                "hatch": false
+              },
+              {
+                "id": "tigela_borda_oval_exterior",
+                "layer": "exterior",
+                "kind": "ellipse",
+                "cx": 0,
+                "cy": -65,
+                "rx": 96,
+                "ry": 24,
+                "fill": "#E2E8F0",
+                "stroke": "#475569",
+                "strokeWidth": 3
+              },
+              {
+                "id": "tigela_borda_oval_interior",
+                "layer": "interior",
+                "kind": "ellipse",
+                "cx": 0,
+                "cy": -65,
+                "rx": 84,
+                "ry": 19,
+                "fill": "#CBD5E1",
+                "stroke": "#94A3B8",
+                "strokeWidth": 1.5
+              },
+              {
+                "id": "tigela_reflexo_corpo",
+                "layer": "foreground",
+                "kind": "path",
+                "d": "M -75 -40 C -82 10 -70 65 -52 85",
+                "fill": "none",
+                "stroke": "rgba(255,255,255,0.7)",
+                "strokeWidth": 3.5
+              }
+            ],
+            "cutaway": [
+              {
+                "id": "tigela_corte_cavidade_fundo",
+                "layer": "interior",
+                "kind": "path",
+                "d": "M -82 -65 C -84 10 -70 85 -48 95 L 48 95 C 70 85 84 10 82 -65 Z",
+                "fill": "#F6EFE6",
+                "stroke": "#94A3B8",
+                "strokeWidth": 2
+              },
+              {
+                "id": "tigela_corte_paredes_espessas",
+                "layer": "interior",
+                "kind": "path",
+                "d": "M -96 -65 C -102 10 -84 95 -58 105 L 58 105 C 84 95 102 10 96 -65 L 82 -65 C 84 10 70 85 48 95 L -48 95 C -70 85 -84 10 -82 -65 Z",
+                "fill": "#CBD5E1",
+                "stroke": "#475569",
+                "strokeWidth": 3
+              },
+              {
+                "id": "tigela_regua_profundidade",
+                "layer": "mechanics",
+                "kind": "line",
+                "x1": 0,
+                "y1": -35,
+                "x2": 0,
+                "y2": 95,
+                "stroke": "#EF476F",
+                "strokeWidth": 2,
+                "dashed": true
+              }
+            ]
+          },
+          "states": {
+            "com_agua": [
+              {
+                "id": "tigela_massa_agua_profunda",
+                "layer": "mechanics",
+                "kind": "path",
+                "d": "M -80 -35 C -82 20 -68 82 -46 92 L 46 92 C 68 82 82 20 80 -35 Z",
+                "fill": "rgba(74,144,226,0.75)",
+                "stroke": "none"
+              },
+              {
+                "id": "tigela_superficie_agua_oval",
+                "layer": "mechanics",
+                "kind": "ellipse",
+                "cx": 0,
+                "cy": -35,
+                "rx": 80,
+                "ry": 17,
+                "fill": "#7DD3FC",
+                "stroke": "#4A90E2",
+                "strokeWidth": 2
+              },
+              {
+                "id": "tigela_brilho_agua_profunda",
+                "layer": "foreground",
+                "kind": "path",
+                "d": "M -45 -36 Q -20 -31 10 -36",
+                "fill": "none",
+                "stroke": "#FFFFFF",
+                "strokeWidth": 2.5
+              }
+            ]
+          }
+        },
+        "obj_banheira_rasa": {
+          "id": "obj_banheira_rasa",
+          "kind": "object",
+          "baseY": 80,
+          "surfaces": {
+            "borda_pouso": {
+              "y": 30,
+              "minX": -135,
+              "maxX": 135
+            },
+            "fundo_antiderrapante": {
+              "y": 68,
+              "minX": -110,
+              "maxX": 110
+            },
+            "lamina_agua": {
+              "y": 50,
+              "minX": -118,
+              "maxX": 118
+            }
+          },
+          "views": {
+            "side": [
+              {
+                "id": "prato_sombra_mesa",
+                "layer": "background",
+                "kind": "ellipse",
+                "cx": 0,
+                "cy": 78,
+                "rx": 145,
+                "ry": 16,
+                "fill": "rgba(44,62,80,0.12)",
+                "stroke": "none"
+              },
+              {
+                "id": "prato_corpo_raso",
+                "layer": "exterior",
+                "kind": "path",
+                "d": "M -140 32 C -142 55 -118 75 -85 75 L 85 75 C 118 75 142 55 140 32 C 138 22 126 22 124 30 C 112 58 80 62 0 62 C -80 62 -112 58 -124 30 C -126 22 -138 22 -140 32 Z",
+                "fill": "#F8FAFC",
+                "stroke": "#2E86DE",
+                "strokeWidth": 3
+              },
+              {
+                "id": "prato_borda_arredondada_esq",
+                "layer": "exterior",
+                "kind": "ellipse",
+                "cx": -132,
+                "cy": 28,
+                "rx": 10,
+                "ry": 7,
+                "fill": "#7ED321",
+                "stroke": "#2A9D8F",
+                "strokeWidth": 2
+              },
+              {
+                "id": "prato_borda_arredondada_dir",
+                "layer": "exterior",
+                "kind": "ellipse",
+                "cx": 132,
+                "cy": 28,
+                "rx": 10,
+                "ry": 7,
+                "fill": "#7ED321",
+                "stroke": "#2A9D8F",
+                "strokeWidth": 2
+              },
+              {
+                "id": "prato_friso_borda_longa",
+                "layer": "foreground",
+                "kind": "path",
+                "d": "M -124 30 Q 0 38 124 30",
+                "fill": "none",
+                "stroke": "#7ED321",
+                "strokeWidth": 3
+              }
+            ],
+            "top": [
+              {
+                "id": "prato_topo_anel_exterior",
+                "layer": "exterior",
+                "kind": "ellipse",
+                "cx": 0,
+                "cy": 0,
+                "rx": 140,
+                "ry": 80,
+                "fill": "#F8FAFC",
+                "stroke": "#2E86DE",
+                "strokeWidth": 3.5
+              },
+              {
+                "id": "prato_topo_borda_segura",
+                "layer": "exterior",
+                "kind": "ellipse",
+                "cx": 0,
+                "cy": 0,
+                "rx": 126,
+                "ry": 70,
+                "fill": "#EDF6F5",
+                "stroke": "#7ED321",
+                "strokeWidth": 3
+              },
+              {
+                "id": "prato_topo_cavidade_fundo",
+                "layer": "interior",
+                "kind": "ellipse",
+                "cx": 0,
+                "cy": 0,
+                "rx": 105,
+                "ry": 55,
+                "fill": "#F1F5F9",
+                "stroke": "#CBD5E1",
+                "strokeWidth": 2
+              },
+              {
+                "id": "prato_relevo_antiderrapante_1",
+                "layer": "interior",
+                "kind": "ellipse",
+                "cx": 0,
+                "cy": 0,
+                "rx": 80,
+                "ry": 40,
+                "fill": "none",
+                "stroke": "#A3DE83",
+                "strokeWidth": 2
+              },
+              {
+                "id": "prato_relevo_antiderrapante_2",
+                "layer": "interior",
+                "kind": "ellipse",
+                "cx": 0,
+                "cy": 0,
+                "rx": 50,
+                "ry": 24,
+                "fill": "none",
+                "stroke": "#A3DE83",
+                "strokeWidth": 2
+              }
+            ]
+          },
+          "states": {
+            "vazia": [
+              {
+                "id": "prato_textura_ranhura_1",
+                "layer": "interior",
+                "kind": "line",
+                "x1": -55,
+                "y1": 66,
+                "x2": -40,
+                "y2": 66,
+                "stroke": "#7ED321",
+                "strokeWidth": 2.5,
+                "dashed": false
+              },
+              {
+                "id": "prato_textura_ranhura_2",
+                "layer": "interior",
+                "kind": "line",
+                "x1": -20,
+                "y1": 67,
+                "x2": 20,
+                "y2": 67,
+                "stroke": "#7ED321",
+                "strokeWidth": 2.5,
+                "dashed": false
+              },
+              {
+                "id": "prato_textura_ranhura_3",
+                "layer": "interior",
+                "kind": "line",
+                "x1": 40,
+                "y1": 66,
+                "x2": 55,
+                "y2": 66,
+                "stroke": "#7ED321",
+                "strokeWidth": 2.5,
+                "dashed": false
+              }
+            ],
+            "com_agua_rasa": [
+              {
+                "id": "prato_lamina_agua_camada",
+                "layer": "mechanics",
+                "kind": "path",
+                "d": "M -118 48 C -110 65 -75 68 0 68 C 75 68 110 65 118 48 C 95 53 0 55 -118 48 Z",
+                "fill": "rgba(74,144,226,0.5)",
+                "stroke": "none"
+              },
+              {
+                "id": "prato_lamina_agua_superficie",
+                "layer": "mechanics",
+                "kind": "ellipse",
+                "cx": 0,
+                "cy": 48,
+                "rx": 118,
+                "ry": 12,
+                "fill": "rgba(125,211,252,0.6)",
+                "stroke": "#4A90E2",
+                "strokeWidth": 1.5
+              },
+              {
+                "id": "prato_ondulacao_suave_1",
+                "layer": "foreground",
+                "kind": "path",
+                "d": "M -60 48 Q -40 44 -20 48",
+                "fill": "none",
+                "stroke": "rgba(255,255,255,0.85)",
+                "strokeWidth": 2
+              },
+              {
+                "id": "prato_ondulacao_suave_2",
+                "layer": "foreground",
+                "kind": "path",
+                "d": "M 25 49 Q 45 45 65 49",
+                "fill": "none",
+                "stroke": "rgba(255,255,255,0.85)",
+                "strokeWidth": 2
+              }
+            ]
+          }
+        },
+        "char_calopsita": {
+          "id": "char_calopsita",
+          "kind": "character",
+          "baseY": 70,
+          "views": {
+            "front": [
+              {
+                "id": "c_tail_f",
+                "layer": "exterior",
+                "motion": "sway",
+                "pivotX": 0.5,
+                "pivotY": 0.1,
+                "kind": "path",
+                "d": "M -8 30 L 0 68 L 8 30 Z",
+                "fill": "#5A6872"
+              },
+              {
+                "id": "c_leg_l_f",
+                "layer": "exterior",
+                "kind": "line",
+                "x1": -10,
+                "y1": 45,
+                "x2": -12,
+                "y2": 70,
+                "stroke": "#C68B59",
+                "strokeWidth": 4,
+                "dashed": false
+              },
+              {
+                "id": "c_leg_r_f",
+                "layer": "exterior",
+                "kind": "line",
+                "x1": 10,
+                "y1": 45,
+                "x2": 12,
+                "y2": 70,
+                "stroke": "#C68B59",
+                "strokeWidth": 4,
+                "dashed": false
+              },
+              {
+                "id": "c_feet_f",
+                "layer": "exterior",
+                "kind": "path",
+                "d": "M -18 70 L -6 70 M 6 70 L 18 70",
+                "stroke": "#C68B59",
+                "strokeWidth": 4
+              },
+              {
+                "id": "c_body_f",
+                "layer": "exterior",
+                "kind": "ellipse",
+                "cx": 0,
+                "cy": 20,
+                "rx": 28,
+                "ry": 32,
+                "fill": "#7D8C99"
+              },
+              {
+                "id": "c_chest_f",
+                "layer": "exterior",
+                "kind": "ellipse",
+                "cx": 0,
+                "cy": 22,
+                "rx": 18,
+                "ry": 24,
+                "fill": "#9CAEC0"
+              },
+              {
+                "id": "c_wing_l_f",
+                "layer": "exterior",
+                "motion": "flap",
+                "pivotX": 0.2,
+                "pivotY": 0.5,
+                "kind": "path",
+                "d": "M -25 5 C -42 18 -36 48 -20 40 Z",
+                "fill": "#6C7A89"
+              },
+              {
+                "id": "c_wing_r_f",
+                "layer": "exterior",
+                "motion": "flap",
+                "pivotX": 0.8,
+                "pivotY": 0.5,
+                "kind": "path",
+                "d": "M 25 5 C 42 18 36 48 20 40 Z",
+                "fill": "#6C7A89"
+              },
+              {
+                "id": "c_head_f",
+                "layer": "exterior",
+                "kind": "circle",
+                "cx": 0,
+                "cy": -22,
+                "r": 23,
+                "fill": "#F5A623",
+                "hatch": false
+              },
+              {
+                "id": "c_crest_f",
+                "layer": "exterior",
+                "motion": "sway",
+                "pivotX": 0.5,
+                "pivotY": 0.9,
+                "kind": "path",
+                "d": "M -3 -42 C -12 -72 6 -72 3 -42 Z",
+                "fill": "#F5A623"
+              },
+              {
+                "id": "c_cheek_l_f",
+                "layer": "foreground",
+                "kind": "circle",
+                "cx": -13,
+                "cy": -18,
+                "r": 6.5,
+                "fill": "#FF6B4A",
+                "hatch": false
+              },
+              {
+                "id": "c_cheek_r_f",
+                "layer": "foreground",
+                "kind": "circle",
+                "cx": 13,
+                "cy": -18,
+                "r": 6.5,
+                "fill": "#FF6B4A",
+                "hatch": false
+              },
+              {
+                "id": "c_eye_l_f",
+                "layer": "foreground",
+                "kind": "circle",
+                "cx": -9,
+                "cy": -26,
+                "r": 4,
+                "fill": "#1E293B",
+                "hatch": false
+              },
+              {
+                "id": "c_eye_r_f",
+                "layer": "foreground",
+                "kind": "circle",
+                "cx": 9,
+                "cy": -26,
+                "r": 4,
+                "fill": "#1E293B",
+                "hatch": false
+              },
+              {
+                "id": "c_beak_f",
+                "layer": "foreground",
+                "kind": "polygon",
+                "points": [
+                  [
+                    -5,
+                    -18
+                  ],
+                  [
+                    5,
+                    -18
+                  ],
+                  [
+                    0,
+                    -8
+                  ]
+                ],
+                "fill": "#C68B59",
+                "hatch": false
+              }
+            ],
+            "side": [
+              {
+                "id": "c_tail_s",
+                "layer": "exterior",
+                "kind": "path",
+                "d": "M -12 30 L -48 65 L -5 42 Z",
+                "fill": "#5A6872"
+              },
+              {
+                "id": "c_leg_s",
+                "layer": "exterior",
+                "kind": "path",
+                "d": "M 2 45 L 4 70 M -5 70 L 12 70",
+                "stroke": "#C68B59",
+                "strokeWidth": 4
+              },
+              {
+                "id": "c_body_s",
+                "layer": "exterior",
+                "kind": "ellipse",
+                "cx": -2,
+                "cy": 18,
+                "rx": 24,
+                "ry": 30,
+                "fill": "#7D8C99",
+                "rotation": 12
+              },
+              {
+                "id": "c_wing_s",
+                "layer": "exterior",
+                "motion": "flap",
+                "pivotX": -4,
+                "pivotY": 5,
+                "kind": "path",
+                "d": "M -4 5 C -25 22 -16 50 6 34 Z",
+                "fill": "#6C7A89"
+              },
+              {
+                "id": "c_wing_stripe_s",
+                "layer": "exterior",
+                "kind": "path",
+                "d": "M -2 10 Q -15 25 2 30",
+                "stroke": "#FFFDF7",
+                "strokeWidth": 3
+              },
+              {
+                "id": "c_head_s",
+                "layer": "exterior",
+                "kind": "circle",
+                "cx": 6,
+                "cy": -22,
+                "r": 22,
+                "fill": "#F5A623",
+                "hatch": false
+              },
+              {
+                "id": "c_crest_s",
+                "layer": "exterior",
+                "motion": "sway",
+                "pivotX": 5,
+                "pivotY": -42,
+                "kind": "path",
+                "d": "M 2 -42 C -8 -72 10 -70 8 -42 Z",
+                "fill": "#F5A623"
+              },
+              {
+                "id": "c_cheek_s",
+                "layer": "foreground",
+                "kind": "circle",
+                "cx": 11,
+                "cy": -18,
+                "r": 6.5,
+                "fill": "#FF6B4A",
+                "hatch": false
+              },
+              {
+                "id": "c_eye_s",
+                "layer": "foreground",
+                "kind": "circle",
+                "cx": 14,
+                "cy": -27,
+                "r": 4,
+                "fill": "#1E293B",
+                "hatch": false
+              },
+              {
+                "id": "c_eye_shine_s",
+                "layer": "foreground",
+                "kind": "circle",
+                "cx": 15.5,
+                "cy": -28.5,
+                "r": 4,
+                "fill": "#FFFDF7",
+                "hatch": false
+              },
+              {
+                "id": "c_beak_s",
+                "layer": "foreground",
+                "kind": "path",
+                "d": "M 22 -23 C 30 -23 26 -13 18 -13 Z",
+                "fill": "#C68B59"
+              }
+            ]
+          },
+          "states": {
+            "suja_curiosa": [
+              {
+                "id": "st_dirt_1",
+                "layer": "foreground",
+                "kind": "circle",
+                "cx": -8,
+                "cy": 25,
+                "r": 4,
+                "fill": "#7C4A2D",
+                "hatch": false
+              },
+              {
+                "id": "st_dirt_2",
+                "layer": "foreground",
+                "kind": "circle",
+                "cx": 10,
+                "cy": 30,
+                "r": 4,
+                "fill": "#7C4A2D",
+                "hatch": false
+              },
+              {
+                "id": "st_dirt_3",
+                "layer": "foreground",
+                "kind": "circle",
+                "cx": -12,
+                "cy": 15,
+                "r": 4,
+                "fill": "#7C4A2D",
+                "hatch": false
+              },
+              {
+                "id": "st_curious_glint",
+                "layer": "foreground",
+                "kind": "circle",
+                "cx": 16,
+                "cy": -26,
+                "r": 4,
+                "fill": "#7ED321",
+                "hatch": false
+              }
+            ],
+            "assustada": [
+              {
+                "id": "st_scared_crest",
+                "layer": "foreground",
+                "kind": "path",
+                "d": "M 0 -44 L 5 -82 L 12 -44 Z",
+                "fill": "#F5A623"
+              },
+              {
+                "id": "st_sweat_drop",
+                "layer": "foreground",
+                "kind": "ellipse",
+                "cx": 26,
+                "cy": -32,
+                "rx": 6,
+                "ry": 6,
+                "fill": "#7DD3FC"
+              },
+              {
+                "id": "st_wide_eye_bg",
+                "layer": "foreground",
+                "kind": "circle",
+                "cx": 14,
+                "cy": -27,
+                "r": 5.5,
+                "fill": "#FFFDF7",
+                "hatch": false
+              },
+              {
+                "id": "st_wide_eye_pupil",
+                "layer": "foreground",
+                "kind": "circle",
+                "cx": 14,
+                "cy": -27,
+                "r": 4,
+                "fill": "#1E293B",
+                "hatch": false
+              }
+            ],
+            "insegura": [
+              {
+                "id": "st_droop_crest",
+                "layer": "foreground",
+                "kind": "path",
+                "d": "M 5 -42 C 18 -48 24 -38 12 -35 Z",
+                "fill": "#F5A623"
+              },
+              {
+                "id": "st_anxiety_wave",
+                "layer": "foreground",
+                "kind": "curveFlow",
+                "d": "M 24 -20 Q 30 -15 26 -10",
+                "color": "#4A90E2",
+                "width": 4,
+                "speed": 4.8,
+                "showArrowHead": true
+              }
+            ],
+            "feliz_banhando": [
+              {
+                "id": "st_bath_drops",
+                "layer": "foreground",
+                "kind": "particles",
+                "x": 60,
+                "y": 300,
+                "spreadX": 45,
+                "travelX": 0,
+                "travelY": -35,
+                "color": "#7DD3FC",
+                "style": "drops",
+                "count": 6
+              },
+              {
+                "id": "st_happy_eye",
+                "layer": "foreground",
+                "kind": "path",
+                "d": "M 10 -27 Q 14 -32 18 -27",
+                "fill": "none",
+                "stroke": "#1E293B",
+                "strokeWidth": 2.5
+              },
+              {
+                "id": "st_water_splash",
+                "layer": "foreground",
+                "kind": "path",
+                "d": "M 15 -10 C 35 -15 40 10 25 25 Z",
+                "fill": "#4A90E2"
+              }
+            ]
+          }
+        }
+      },
+      "elements": [
+        {
+          "id": "txt_duvida_s1",
+          "layer": "foreground",
+          "visibleInScenes": [
+            "scene_01"
+          ],
+          "kind": "text",
+          "x": 670,
+          "y": 626,
+          "text": "?",
+          "size": 32,
+          "color": "#F4A261",
+          "pillColor": "#FFFDF7"
+        },
+        {
+          "id": "jato_borrifador_s2",
+          "layer": "foreground",
+          "visibleInScenes": [
+            "scene_02"
+          ],
+          "kind": "particles",
+          "x": 430,
+          "y": 760,
+          "spreadX": 25,
+          "travelX": 210,
+          "travelY": 20,
+          "color": "#7DD3FC",
+          "style": "drops",
+          "flowId": "fluxo_jato_pressao",
+          "count": 6
+        },
+        {
+          "id": "aviso_susto_s2",
+          "layer": "foreground",
+          "visibleInScenes": [
+            "scene_02"
+          ],
+          "kind": "text",
+          "x": 750,
+          "y": 626,
+          "text": "Susto e estresse!",
+          "size": 24,
+          "color": "#EF476F",
+          "pillColor": "#FFFDF7"
+        },
+        {
+          "id": "zoom_narina_s3",
+          "layer": "foreground",
+          "visibleInScenes": [
+            "scene_03"
+          ],
+          "kind": "zoomInset",
+          "cx": 780,
+          "cy": 580,
+          "r": 115,
+          "anchorX": 660,
+          "anchorY": 790,
+          "title": "Narinas sensíveis",
+          "bgColor": "#FFFDF7",
+          "elements": [
+            {
+              "id": "zoom_bico_base",
+              "layer": "interior",
+              "kind": "ellipse",
+              "cx": 780,
+              "cy": 585,
+              "rx": 55,
+              "ry": 42,
+              "fill": "#F9E5B4",
+              "stroke": "#C68B59"
+            },
+            {
+              "id": "zoom_narina_orificio",
+              "layer": "foreground",
+              "kind": "circle",
+              "cx": 765,
+              "cy": 570,
+              "r": 9,
+              "fill": "#EF476F",
+              "stroke": "#C68B59",
+              "hatch": false
+            },
+            {
+              "id": "zoom_alerta_jato",
+              "layer": "foreground",
+              "kind": "particles",
+              "x": 730,
+              "y": 565,
+              "spreadX": 10,
+              "travelX": 30,
+              "travelY": 5,
+              "color": "#2E86DE",
+              "style": "drops",
+              "count": 4
+            }
+          ]
+        },
+        {
+          "id": "aviso_afogamento_s4",
+          "layer": "foreground",
+          "visibleInScenes": [
+            "scene_04"
+          ],
+          "kind": "text",
+          "x": 460,
+          "y": 626,
+          "text": "Profundidade arriscada",
+          "size": 24,
+          "color": "#EF476F",
+          "pillColor": "#FFFDF7"
+        },
+        {
+          "id": "seta_profundidade_s5",
+          "layer": "foreground",
+          "visibleInScenes": [
+            "scene_05"
+          ],
+          "kind": "arrow",
+          "x1": 340,
+          "y1": 805,
+          "x2": 340,
+          "y2": 945,
+          "color": "#EF476F",
+          "strokeWidth": 6,
+          "label": "Risco de afogamento"
+        },
+        {
+          "id": "zoom_lamina_s6",
+          "layer": "foreground",
+          "visibleInScenes": [
+            "scene_06"
+          ],
+          "kind": "zoomInset",
+          "cx": 780,
+          "cy": 600,
+          "r": 110,
+          "anchorX": 520,
+          "anchorY": 905,
+          "title": "Apenas 2 cm",
+          "bgColor": "#FFFDF7",
+          "elements": [
+            {
+              "id": "zoom_fundo_banheira",
+              "layer": "interior",
+              "kind": "rect",
+              "x": 725,
+              "y": 615,
+              "w": 110,
+              "h": 32,
+              "rx": 6,
+              "fill": "#E2E8F0",
+              "stroke": "#94A3B8",
+              "hatch": false
+            },
+            {
+              "id": "zoom_agua_rasa",
+              "layer": "mechanics",
+              "kind": "rect",
+              "x": 728,
+              "y": 605,
+              "w": 104,
+              "h": 15,
+              "rx": 3,
+              "fill": "#7DD3FC",
+              "stroke": "none",
+              "hatch": false
+            },
+            {
+              "id": "zoom_regua_marca",
+              "layer": "foreground",
+              "kind": "line",
+              "x1": 718,
+              "y1": 605,
+              "x2": 718,
+              "y2": 620,
+              "stroke": "#2A9D8F",
+              "strokeWidth": 4,
+              "dashed": false
+            }
+          ]
+        },
+        {
+          "id": "respingos_alegres_s7",
+          "layer": "foreground",
+          "visibleInScenes": [
+            "scene_07"
+          ],
+          "kind": "particles",
+          "x": 540,
+          "y": 830,
+          "spreadX": 90,
+          "travelX": 0,
+          "travelY": -65,
+          "color": "#48A0F5",
+          "style": "drops",
+          "flowId": "fluxo_banho_feliz",
+          "count": 6
+        },
+        {
+          "id": "selo_sucesso_s7",
+          "layer": "foreground",
+          "visibleInScenes": [
+            "scene_07"
+          ],
+          "kind": "text",
+          "x": 540,
+          "y": 626,
+          "text": "Banho seguro e natural!",
+          "size": 28,
+          "color": "#2A9D8F",
+          "pillColor": "#FFFDF7"
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "id": "scene_01",
+      "title": "1. O dilema das penas",
+      "narration": "Sua ave precisa limpar as penas, mas como dar banho sem traumatizar o bichinho?",
+      "voiceStyle": "Curioso e acolhedor",
+      "paddingSec": 0.45,
+      "camera": {
+        "x": 560,
+        "y": 880,
+        "zoom": 1
+      },
+      "cutawayProgress": 0,
+      "mood": "day",
+      "narrativePhase": "problem",
+      "outcome": "partial",
+      "activeStates": {
+        "banheira_tipo": "nenhuma",
+        "estado_ave": "suja_curiosa",
+        "horario_clima": "dia_neutro"
+      },
+      "instances": [
+        {
+          "id": "inst_cenario_s1",
+          "ref": "scenery_sala_pet",
+          "view": "day",
+          "x": 540,
+          "y": 960,
+          "scale": 1
+        },
+        {
+          "id": "inst_calopsita_s1",
+          "ref": "char_calopsita",
+          "view": "side",
+          "state": "suja_curiosa",
+          "x": 560,
+          "y": 910,
+          "scale": 1,
+          "mountOn": {
+            "instanceId": "inst_cenario_s1",
+            "surface": "mesa",
+            "offsetY": 0
+          }
+        }
+      ],
+      "professor": {
+        "visible": true,
+        "x": 190,
+        "y": 1395,
+        "scale": 0.95,
+        "pose": "presenting",
+        "expression": "curious"
+      },
+      "activeFlows": [],
+      "visibleLabels": [],
+      "highlights": [],
+      "showQuestionMarks": false,
+      "beats": [
+        {
+          "id": "b_1_1",
+          "atWord": "bichinho?",
+          "atProgress": 0.35,
+          "action": "showQuestionMarks",
+          "target": ""
+        }
+      ],
+      "audio": {
+        "relativeUrl": "/media/banho-correto-para-aves-de-gaiola-fjk9/audio/scene_01_615192b255.wav?v=1797445953882",
+        "provider": "gemini-tts",
+        "voiceName": "Fenrir",
+        "textHash": "615192b255",
+        "durationSec": 4.79,
+        "rmsPerFrame": [
+          0.275,
+          1,
+          1,
+          0.545,
+          1,
+          1,
+          0.88,
+          0.821,
+          0.856,
+          0.901,
+          0.86,
+          0.851,
+          0.808,
+          0.637,
+          0.22,
+          0.309,
+          0.554,
+          0.241,
+          0,
+          0.547,
+          0.356,
+          0.673,
+          0.382,
+          0.651,
+          0.48,
+          0.401,
+          0.543,
+          0.591,
+          0.819,
+          0.59,
+          0.395,
+          0.535,
+          0.609,
+          0.499,
+          0.25,
+          0,
+          0.541,
+          0.969,
+          0.865,
+          0.583,
+          0.59,
+          0.629,
+          0.362,
+          0.496,
+          0.376,
+          0,
+          0,
+          0.728,
+          0.748,
+          0.556,
+          0.549,
+          0.433,
+          0.41,
+          0.399,
+          0.323,
+          0.223,
+          0.482,
+          0.546,
+          0.578,
+          0.426,
+          0,
+          0.298,
+          0.38,
+          0.525,
+          0.577,
+          0.646,
+          0.586,
+          0.678,
+          0.425,
+          0.389,
+          0.652,
+          0.452,
+          0,
+          0,
+          0,
+          0.256,
+          0.678,
+          0.836,
+          0.624,
+          0.249,
+          0.312,
+          0.512,
+          0.322,
+          0.503,
+          1,
+          1,
+          0.673,
+          0.203,
+          0.241,
+          0.516,
+          0.922,
+          0.835,
+          0.761,
+          0.715,
+          0.611,
+          0.747,
+          0.545,
+          0.329,
+          0.4,
+          0.538,
+          0.761,
+          0.518,
+          0.433,
+          0.337,
+          0,
+          0.39,
+          0.514,
+          0.765,
+          0.697,
+          0.39,
+          0.375,
+          0.541,
+          0.561,
+          0.461,
+          0,
+          0,
+          0.3,
+          0.307,
+          0.684,
+          0.54,
+          0.388,
+          0.357,
+          0.394,
+          0.591,
+          0.846,
+          0.667,
+          0.735,
+          0.646,
+          0.279,
+          0.166,
+          0.459,
+          0.344,
+          0.289,
+          0.347,
+          0.39,
+          0.303,
+          0.622,
+          0.501,
+          0.45,
+          0.566,
+          0.544,
+          0.481,
+          0.255,
+          0
+        ],
+        "words": [
+          {
+            "word": "Sua",
+            "startSec": 0,
+            "endSec": 0.35
+          },
+          {
+            "word": "ave",
+            "startSec": 0.35,
+            "endSec": 0.65
+          },
+          {
+            "word": "precisa",
+            "startSec": 0.65,
+            "endSec": 1.1
+          },
+          {
+            "word": "limpar",
+            "startSec": 1.1,
+            "endSec": 1.55
+          },
+          {
+            "word": "as",
+            "startSec": 1.55,
+            "endSec": 1.75
+          },
+          {
+            "word": "penas,",
+            "startSec": 1.75,
+            "endSec": 2.25
+          },
+          {
+            "word": "mas",
+            "startSec": 2.45,
+            "endSec": 2.75
+          },
+          {
+            "word": "como",
+            "startSec": 2.75,
+            "endSec": 3.05
+          },
+          {
+            "word": "dar",
+            "startSec": 3.05,
+            "endSec": 3.25
+          },
+          {
+            "word": "banho",
+            "startSec": 3.25,
+            "endSec": 3.65
+          },
+          {
+            "word": "sem",
+            "startSec": 3.65,
+            "endSec": 3.95
+          },
+          {
+            "word": "traumatizar",
+            "startSec": 3.95,
+            "endSec": 4.45
+          },
+          {
+            "word": "o",
+            "startSec": 4.45,
+            "endSec": 4.55
+          },
+          {
+            "word": "bichinho?",
+            "startSec": 4.55,
+            "endSec": 4.79
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene_02",
+      "title": "2. Tentativa: Borrifador",
+      "narration": "Primeira ideia comum: usar um borrifador forte e espirrar água direto nela para ser rápido.",
+      "voiceStyle": "Energético e demonstrativo",
+      "paddingSec": 0.45,
+      "camera": {
+        "x": 560,
+        "y": 880,
+        "zoom": 1.12
+      },
+      "cutawayProgress": 0,
+      "mood": "day",
+      "narrativePhase": "attempt",
+      "outcome": "fail",
+      "activeStates": {
+        "banheira_tipo": "borrifador_direto",
+        "estado_ave": "assustada",
+        "horario_clima": "dia_neutro"
+      },
+      "instances": [
+        {
+          "id": "inst_cenario_s2",
+          "ref": "scenery_sala_pet",
+          "view": "day",
+          "x": 540,
+          "y": 960,
+          "scale": 1
+        },
+        {
+          "id": "inst_borrifador_s2",
+          "ref": "obj_borrifador",
+          "view": "side",
+          "state": "ativo",
+          "x": 380,
+          "y": 840,
+          "scale": 1,
+          "mountOn": {
+            "instanceId": "inst_cenario_s2",
+            "surface": "mesa",
+            "offsetY": 0
+          }
+        },
+        {
+          "id": "inst_calopsita_s2",
+          "ref": "char_calopsita",
+          "view": "side",
+          "state": "assustada",
+          "x": 680,
+          "y": 910,
+          "scale": 1,
+          "mountOn": {
+            "instanceId": "inst_cenario_s2",
+            "surface": "mesa",
+            "offsetY": 0
+          }
+        }
+      ],
+      "professor": {
+        "visible": true,
+        "x": 190,
+        "y": 1395,
+        "scale": 0.95,
+        "pose": "pointing_right",
+        "expression": "surprised"
+      },
+      "activeFlows": [
+        "fluxo_jato_pressao"
+      ],
+      "visibleLabels": [],
+      "highlights": [],
+      "showQuestionMarks": false,
+      "beats": [
+        {
+          "id": "auto_b_2",
+          "atWord": "borrifador",
+          "atProgress": 0.42,
+          "action": "highlight",
+          "target": "alvo_borrifador"
+        }
+      ],
+      "audio": {
+        "relativeUrl": "/media/banho-correto-para-aves-de-gaiola-fjk9/audio/scene_02_71dcfc24e8.wav?v=1797445960295",
+        "provider": "gemini-tts",
+        "voiceName": "Fenrir",
+        "textHash": "71dcfc24e8",
+        "durationSec": 5.26,
+        "rmsPerFrame": [
+          0,
+          0,
+          0,
+          0,
+          0.651,
+          0.829,
+          1,
+          0.901,
+          0.856,
+          0.98,
+          0.893,
+          0.842,
+          0.891,
+          0.704,
+          0.5,
+          0.757,
+          0.741,
+          0.674,
+          0.3,
+          0.316,
+          0.884,
+          0.876,
+          0.768,
+          0.698,
+          0.734,
+          0.241,
+          0,
+          0.17,
+          0.613,
+          0.73,
+          0.572,
+          0.75,
+          0.676,
+          0.516,
+          0.412,
+          0.28,
+          0.186,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.148,
+          0.856,
+          0.811,
+          0.55,
+          0.572,
+          1,
+          1,
+          0.797,
+          0.622,
+          0.403,
+          0.66,
+          1,
+          0.756,
+          0.728,
+          0.748,
+          0.306,
+          0,
+          0.788,
+          0.639,
+          0.374,
+          0.575,
+          0.823,
+          0.27,
+          0.174,
+          0,
+          0,
+          0,
+          0.509,
+          0.794,
+          1,
+          0.877,
+          0.587,
+          0.383,
+          0,
+          0.147,
+          0.261,
+          0.363,
+          0.584,
+          0.527,
+          0.555,
+          0.37,
+          0.407,
+          0,
+          0,
+          0.601,
+          0.641,
+          0.429,
+          0.507,
+          0.841,
+          1,
+          0.627,
+          0.923,
+          1,
+          0.892,
+          0.667,
+          0.348,
+          0.404,
+          0.678,
+          0.782,
+          0.612,
+          0.414,
+          0.443,
+          0.745,
+          0.762,
+          0.46,
+          0.77,
+          0.864,
+          0.6,
+          0,
+          0,
+          0,
+          0.602,
+          0.661,
+          0.583,
+          0.52,
+          0.584,
+          0.624,
+          0.655,
+          0.425,
+          0.491,
+          0.552,
+          0.39,
+          0.171,
+          0,
+          0.139,
+          0.462,
+          0.929,
+          0.646,
+          0.557,
+          0.652,
+          0.497,
+          0.613,
+          0.451,
+          0.348,
+          0.582,
+          0.386,
+          0,
+          0.184,
+          0.242,
+          0.159,
+          0.18,
+          0.164,
+          0
+        ],
+        "words": [
+          {
+            "word": "Primeira",
+            "startSec": 0,
+            "endSec": 0.45
+          },
+          {
+            "word": "ideia",
+            "startSec": 0.45,
+            "endSec": 0.85
+          },
+          {
+            "word": "comum:",
+            "startSec": 0.85,
+            "endSec": 1.45
+          },
+          {
+            "word": "usar",
+            "startSec": 1.75,
+            "endSec": 2.05
+          },
+          {
+            "word": "um",
+            "startSec": 2.05,
+            "endSec": 2.25
+          },
+          {
+            "word": "borrifador",
+            "startSec": 2.25,
+            "endSec": 2.85
+          },
+          {
+            "word": "forte",
+            "startSec": 2.85,
+            "endSec": 3.25
+          },
+          {
+            "word": "e",
+            "startSec": 3.25,
+            "endSec": 3.45
+          },
+          {
+            "word": "espirrar",
+            "startSec": 3.45,
+            "endSec": 3.95
+          },
+          {
+            "word": "água",
+            "startSec": 3.95,
+            "endSec": 4.25
+          },
+          {
+            "word": "direto",
+            "startSec": 4.25,
+            "endSec": 4.55
+          },
+          {
+            "word": "nela",
+            "startSec": 4.55,
+            "endSec": 4.75
+          },
+          {
+            "word": "para",
+            "startSec": 4.75,
+            "endSec": 4.95
+          },
+          {
+            "word": "ser",
+            "startSec": 4.95,
+            "endSec": 5.15
+          },
+          {
+            "word": "rápido.",
+            "startSec": 5.15,
+            "endSec": 5.26
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene_03",
+      "title": "3. O risco do jato direto",
+      "narration": "Erro grave! O jato direto assusta a ave e água nas narinas causa estresse ou infecção.",
+      "voiceStyle": "Firme e instrutivo",
+      "paddingSec": 0.45,
+      "camera": {
+        "x": 560,
+        "y": 880,
+        "zoom": 1.2
+      },
+      "cutawayProgress": 0,
+      "mood": "day",
+      "narrativePhase": "why",
+      "outcome": "fail",
+      "activeStates": {
+        "banheira_tipo": "borrifador_direto",
+        "estado_ave": "assustada",
+        "horario_clima": "dia_neutro"
+      },
+      "instances": [
+        {
+          "id": "inst_cenario_s3",
+          "ref": "scenery_sala_pet",
+          "view": "day",
+          "x": 540,
+          "y": 960,
+          "scale": 1
+        },
+        {
+          "id": "inst_borrifador_s3",
+          "ref": "obj_borrifador",
+          "view": "side",
+          "state": "ativo",
+          "x": 360,
+          "y": 840,
+          "scale": 1,
+          "mountOn": {
+            "instanceId": "inst_cenario_s3",
+            "surface": "mesa",
+            "offsetY": 0
+          }
+        },
+        {
+          "id": "inst_calopsita_s3",
+          "ref": "char_calopsita",
+          "view": "side",
+          "state": "assustada",
+          "x": 700,
+          "y": 910,
+          "scale": 1,
+          "mountOn": {
+            "instanceId": "inst_cenario_s3",
+            "surface": "mesa",
+            "offsetY": 0
+          }
+        }
+      ],
+      "professor": {
+        "visible": true,
+        "x": 190,
+        "y": 1395,
+        "scale": 0.95,
+        "pose": "thinking",
+        "expression": "surprised"
+      },
+      "activeFlows": [],
+      "visibleLabels": [],
+      "highlights": [],
+      "showQuestionMarks": false,
+      "beats": [
+        {
+          "id": "auto_b_3",
+          "atWord": "jato",
+          "atProgress": 0.42,
+          "action": "highlight",
+          "target": "alvo_borrifador"
+        }
+      ],
+      "audio": {
+        "relativeUrl": "/media/banho-correto-para-aves-de-gaiola-fjk9/audio/scene_03_6754a25556.wav?v=1797445966870",
+        "provider": "gemini-tts",
+        "voiceName": "Fenrir",
+        "textHash": "6754a25556",
+        "durationSec": 5.72,
+        "rmsPerFrame": [
+          0.546,
+          0.845,
+          0.762,
+          0.365,
+          0.333,
+          0.494,
+          0.34,
+          0.328,
+          0.259,
+          0.232,
+          0.799,
+          0.582,
+          0.78,
+          0.956,
+          0.99,
+          0.911,
+          0.824,
+          0.328,
+          0.218,
+          0.175,
+          0.284,
+          0.164,
+          0.142,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.129,
+          0.331,
+          0.546,
+          0.484,
+          0.397,
+          0.525,
+          0.599,
+          0.779,
+          0.406,
+          0,
+          0.318,
+          0.683,
+          0.318,
+          0.331,
+          0.447,
+          0.757,
+          0.474,
+          0.598,
+          0.48,
+          0.552,
+          0.364,
+          0,
+          0.139,
+          0.583,
+          0.829,
+          0.458,
+          0.341,
+          0.343,
+          0.24,
+          0.132,
+          0.471,
+          0.567,
+          0.522,
+          0.51,
+          0.339,
+          0,
+          0.912,
+          1,
+          0.842,
+          0.661,
+          0.927,
+          1,
+          0.892,
+          0.451,
+          0.233,
+          0.208,
+          0.242,
+          0.209,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.13,
+          0.318,
+          0.537,
+          0.504,
+          0.752,
+          0.737,
+          0.533,
+          0.227,
+          0.41,
+          0.678,
+          0.506,
+          0.584,
+          0.646,
+          0.575,
+          0.321,
+          0.235,
+          0.543,
+          0.804,
+          0.651,
+          0.476,
+          0.235,
+          0.316,
+          0.464,
+          0.594,
+          0.406,
+          0.361,
+          0.506,
+          0.471,
+          0.392,
+          0.851,
+          0.33,
+          0.177,
+          0.325,
+          0.803,
+          0.757,
+          0.375,
+          0.292,
+          0.443,
+          0.479,
+          0.414,
+          0.507,
+          0,
+          0,
+          0.367,
+          0.39,
+          0.616,
+          0.472,
+          0.527,
+          0.465,
+          0.186,
+          0.437,
+          0.443,
+          0.269,
+          0.142,
+          0.519,
+          0.467,
+          0.581,
+          0.554,
+          0.507,
+          0.736,
+          0.446,
+          0.138,
+          0.139,
+          0.524,
+          0.558,
+          0,
+          0.225,
+          0.432,
+          0.585,
+          0.188,
+          0.644,
+          0.509,
+          0.429,
+          0,
+          0
+        ],
+        "words": [
+          {
+            "word": "Erro",
+            "startSec": 0.15,
+            "endSec": 0.52
+          },
+          {
+            "word": "grave!",
+            "startSec": 0.55,
+            "endSec": 1.12
+          },
+          {
+            "word": "O",
+            "startSec": 1.3,
+            "endSec": 1.42
+          },
+          {
+            "word": "jato",
+            "startSec": 1.45,
+            "endSec": 1.78
+          },
+          {
+            "word": "direto",
+            "startSec": 1.8,
+            "endSec": 2.15
+          },
+          {
+            "word": "assusta",
+            "startSec": 2.18,
+            "endSec": 2.55
+          },
+          {
+            "word": "a",
+            "startSec": 2.57,
+            "endSec": 2.67
+          },
+          {
+            "word": "ave",
+            "startSec": 2.7,
+            "endSec": 3.02
+          },
+          {
+            "word": "e",
+            "startSec": 3.12,
+            "endSec": 3.22
+          },
+          {
+            "word": "água",
+            "startSec": 3.25,
+            "endSec": 3.58
+          },
+          {
+            "word": "nas",
+            "startSec": 3.6,
+            "endSec": 3.75
+          },
+          {
+            "word": "narinas",
+            "startSec": 3.78,
+            "endSec": 4.2
+          },
+          {
+            "word": "causa",
+            "startSec": 4.32,
+            "endSec": 4.62
+          },
+          {
+            "word": "estresse",
+            "startSec": 4.65,
+            "endSec": 5.08
+          },
+          {
+            "word": "ou",
+            "startSec": 5.12,
+            "endSec": 5.25
+          },
+          {
+            "word": "infecção.",
+            "startSec": 5.28,
+            "endSec": 5.68
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene_04",
+      "title": "4. Tentativa: Tigela funda",
+      "narration": "Tentativa dois: colocar uma tigela funda de cerâmica cheia de água no fim da tarde.",
+      "voiceStyle": "Questionador e reflexivo",
+      "paddingSec": 0.45,
+      "camera": {
+        "x": 560,
+        "y": 880,
+        "zoom": 1.15
+      },
+      "cutawayProgress": 0,
+      "mood": "day",
+      "narrativePhase": "attempt",
+      "outcome": "fail",
+      "activeStates": {
+        "banheira_tipo": "tigela_funda",
+        "estado_ave": "insegura",
+        "horario_clima": "tarde_fria"
+      },
+      "instances": [
+        {
+          "id": "inst_cenario_s4",
+          "ref": "scenery_sala_pet",
+          "view": "day",
+          "x": 540,
+          "y": 960,
+          "scale": 1
+        },
+        {
+          "id": "inst_tigela_s4",
+          "ref": "obj_tigela_funda",
+          "view": "side",
+          "state": "com_agua",
+          "x": 460,
+          "y": 870,
+          "scale": 1,
+          "mountOn": {
+            "instanceId": "inst_cenario_s4",
+            "surface": "mesa",
+            "offsetY": 0
+          }
+        },
+        {
+          "id": "inst_calopsita_s4",
+          "ref": "char_calopsita",
+          "view": "side",
+          "state": "insegura",
+          "x": 680,
+          "y": 910,
+          "scale": 1,
+          "mountOn": {
+            "instanceId": "inst_cenario_s4",
+            "surface": "mesa",
+            "offsetY": 0
+          }
+        }
+      ],
+      "professor": {
+        "visible": true,
+        "x": 190,
+        "y": 1395,
+        "scale": 0.95,
+        "pose": "pointing_up",
+        "expression": "curious"
+      },
+      "activeFlows": [],
+      "visibleLabels": [],
+      "highlights": [],
+      "showQuestionMarks": false,
+      "beats": [
+        {
+          "id": "auto_b_4",
+          "atWord": "tigela",
+          "atProgress": 0.42,
+          "action": "highlight",
+          "target": "alvo_tigela_funda"
+        }
+      ],
+      "audio": {
+        "relativeUrl": "/media/banho-correto-para-aves-de-gaiola-fjk9/audio/scene_04_54ecb5d176.wav?v=1797446023163",
+        "provider": "gemini-tts",
+        "voiceName": "Fenrir",
+        "textHash": "54ecb5d176",
+        "durationSec": 5.2,
+        "rmsPerFrame": [
+          1,
+          1,
+          0.905,
+          0.862,
+          0.2,
+          0,
+          0.736,
+          0.788,
+          0.367,
+          0.175,
+          0.618,
+          0.533,
+          0.726,
+          0.852,
+          0.403,
+          0.727,
+          1,
+          0.699,
+          0.384,
+          0.521,
+          0.99,
+          0.761,
+          0.621,
+          0.42,
+          0.239,
+          0.204,
+          0.679,
+          0.883,
+          0.874,
+          0.724,
+          0.359,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.387,
+          0.985,
+          0.783,
+          0.999,
+          0.813,
+          0.191,
+          0.296,
+          0.554,
+          0.787,
+          0.789,
+          0.462,
+          0.842,
+          0.541,
+          0.765,
+          0.804,
+          0.319,
+          0.263,
+          0.498,
+          0.505,
+          0.547,
+          0.57,
+          0.623,
+          0.935,
+          0.783,
+          0.659,
+          0.772,
+          0.205,
+          0.204,
+          0.179,
+          0.174,
+          0.201,
+          0.218,
+          0.66,
+          0.642,
+          0.634,
+          0.706,
+          0.637,
+          0.642,
+          0.774,
+          0.586,
+          0.331,
+          0.414,
+          0.554,
+          0.971,
+          0.79,
+          0.758,
+          0.8,
+          0.914,
+          0.576,
+          0.494,
+          0.643,
+          0.637,
+          0.608,
+          0.58,
+          0.785,
+          0.723,
+          0.171,
+          0,
+          0.314,
+          0.7,
+          0.4,
+          0.271,
+          0.368,
+          0.42,
+          0.419,
+          0.267,
+          0.777,
+          0.712,
+          0.782,
+          0.895,
+          0.711,
+          0.65,
+          0.3,
+          0.195,
+          0.456,
+          0.443,
+          0.717,
+          0.788,
+          0.7,
+          0.752,
+          0.697,
+          0.503,
+          0.236,
+          0.27,
+          0.788,
+          0.71,
+          0.623,
+          0.804,
+          0.656,
+          0.378,
+          0.191,
+          0.231,
+          0.255,
+          0.791,
+          0.73,
+          0.596,
+          0.741,
+          0.965,
+          0.512,
+          0,
+          0.22,
+          0.621,
+          0.637,
+          0.642,
+          0.403,
+          0.29,
+          0.149,
+          0.346,
+          0.355,
+          0.174,
+          0
+        ],
+        "words": [
+          {
+            "word": "Tentativa",
+            "startSec": 0,
+            "endSec": 0.584
+          },
+          {
+            "word": "dois:",
+            "startSec": 0.584,
+            "endSec": 0.977
+          },
+          {
+            "word": "colocar",
+            "startSec": 0.977,
+            "endSec": 1.449
+          },
+          {
+            "word": "uma",
+            "startSec": 1.449,
+            "endSec": 1.696
+          },
+          {
+            "word": "tigela",
+            "startSec": 1.696,
+            "endSec": 2.111
+          },
+          {
+            "word": "funda",
+            "startSec": 2.111,
+            "endSec": 2.471
+          },
+          {
+            "word": "de",
+            "startSec": 2.471,
+            "endSec": 2.662
+          },
+          {
+            "word": "cerâmica",
+            "startSec": 2.662,
+            "endSec": 3.19
+          },
+          {
+            "word": "cheia",
+            "startSec": 3.19,
+            "endSec": 3.549
+          },
+          {
+            "word": "de",
+            "startSec": 3.549,
+            "endSec": 3.74
+          },
+          {
+            "word": "água",
+            "startSec": 3.74,
+            "endSec": 4.043
+          },
+          {
+            "word": "no",
+            "startSec": 4.043,
+            "endSec": 4.234
+          },
+          {
+            "word": "fim",
+            "startSec": 4.234,
+            "endSec": 4.481
+          },
+          {
+            "word": "da",
+            "startSec": 4.481,
+            "endSec": 4.672
+          },
+          {
+            "word": "tarde.",
+            "startSec": 4.672,
+            "endSec": 5.2
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene_05",
+      "title": "5. O perigo da profundidade",
+      "narration": "Outro perigo! Tigela funda traz risco de afogamento e o banho tardio não seca até a noite.",
+      "voiceStyle": "Didático e cauteloso",
+      "paddingSec": 0.45,
+      "camera": {
+        "x": 560,
+        "y": 880,
+        "zoom": 1.18
+      },
+      "cutawayProgress": 1,
+      "mood": "day",
+      "narrativePhase": "why",
+      "outcome": "fail",
+      "activeStates": {
+        "banheira_tipo": "tigela_funda",
+        "estado_ave": "insegura",
+        "horario_clima": "tarde_fria"
+      },
+      "instances": [
+        {
+          "id": "inst_cenario_s5",
+          "ref": "scenery_sala_pet",
+          "view": "day",
+          "x": 540,
+          "y": 960,
+          "scale": 1
+        },
+        {
+          "id": "inst_tigela_s5",
+          "ref": "obj_tigela_funda",
+          "view": "cutaway",
+          "state": "com_agua",
+          "x": 480,
+          "y": 870,
+          "scale": 1,
+          "mountOn": {
+            "instanceId": "inst_cenario_s5",
+            "surface": "mesa",
+            "offsetY": 0
+          }
+        },
+        {
+          "id": "inst_calopsita_s5",
+          "ref": "char_calopsita",
+          "view": "side",
+          "state": "insegura",
+          "x": 480,
+          "y": 739,
+          "scale": 0.95,
+          "mountOn": {
+            "instanceId": "inst_tigela_s5",
+            "surface": "borda_topo",
+            "offsetY": 0
+          }
+        }
+      ],
+      "professor": {
+        "visible": true,
+        "x": 190,
+        "y": 1395,
+        "scale": 0.95,
+        "pose": "thinking",
+        "expression": "surprised"
+      },
+      "activeFlows": [],
+      "visibleLabels": [],
+      "highlights": [],
+      "showQuestionMarks": false,
+      "beats": [
+        {
+          "id": "auto_b_5",
+          "atWord": "Tigela",
+          "atProgress": 0.42,
+          "action": "highlight",
+          "target": "alvo_tigela_funda"
+        }
+      ],
+      "audio": {
+        "relativeUrl": "/media/banho-correto-para-aves-de-gaiola-fjk9/audio/scene_05_2a3cd595ba.wav?v=1797446033300",
+        "provider": "gemini-tts",
+        "voiceName": "Fenrir",
+        "textHash": "2a3cd595ba",
+        "durationSec": 6.22,
+        "rmsPerFrame": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          0.591,
+          0,
+          0.285,
+          0.717,
+          0.48,
+          0,
+          0.4,
+          0.897,
+          0.515,
+          0.67,
+          0.828,
+          0.757,
+          0.768,
+          0.893,
+          0.906,
+          0.855,
+          0.525,
+          0.421,
+          0.495,
+          0.955,
+          0.864,
+          0.48,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.136,
+          0.622,
+          0.632,
+          0.879,
+          0.786,
+          0.594,
+          0.626,
+          0.662,
+          0.941,
+          0.83,
+          0.719,
+          0.675,
+          0.843,
+          0.922,
+          0.384,
+          0.223,
+          0.368,
+          0.348,
+          0.316,
+          0.289,
+          0.394,
+          0.829,
+          0.967,
+          0.723,
+          0.621,
+          0.697,
+          0.637,
+          0.371,
+          0.572,
+          0.845,
+          0.594,
+          0.267,
+          0,
+          0,
+          0.221,
+          0.484,
+          0.712,
+          0.738,
+          0.795,
+          0.515,
+          0.519,
+          0.519,
+          0.276,
+          0.149,
+          0.475,
+          0.802,
+          0.955,
+          0.597,
+          0.623,
+          0.294,
+          0.173,
+          0.558,
+          0.469,
+          0.381,
+          0.95,
+          0.806,
+          0.253,
+          0.292,
+          0.205,
+          0.819,
+          0.523,
+          0.385,
+          0.856,
+          0.936,
+          0.761,
+          0.807,
+          0.95,
+          0.903,
+          0.921,
+          0.918,
+          0.221,
+          0,
+          0.196,
+          0.166,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.298,
+          0.61,
+          1,
+          1,
+          0.835,
+          0.508,
+          0.422,
+          0.261,
+          0.242,
+          0.897,
+          0.832,
+          0.801,
+          0.887,
+          0.804,
+          0.686,
+          0.267,
+          0,
+          0.333,
+          0.67,
+          0.687,
+          0.468,
+          0.434,
+          0.304,
+          0.242,
+          0.232,
+          0.32,
+          0.395,
+          0.537,
+          0.846,
+          0.695,
+          0.587,
+          0.638,
+          0.589,
+          0.627,
+          0.671,
+          0.725,
+          0.663,
+          0.72,
+          0.689,
+          0.449,
+          0.152,
+          0.389,
+          0.611,
+          0.526,
+          0.657,
+          0.783,
+          0.69,
+          0.495,
+          0,
+          0.143,
+          0.451,
+          0.416,
+          0,
+          0,
+          0.693,
+          0.712,
+          0.651,
+          0.601,
+          0.755,
+          0.791,
+          0.749,
+          0.704,
+          0.5,
+          0.345,
+          0,
+          0,
+          0.285,
+          0.297,
+          0.163,
+          0
+        ],
+        "words": [
+          {
+            "word": "Outro",
+            "startSec": 0,
+            "endSec": 0.38
+          },
+          {
+            "word": "perigo!",
+            "startSec": 0.38,
+            "endSec": 0.997
+          },
+          {
+            "word": "Tigela",
+            "startSec": 0.997,
+            "endSec": 1.436
+          },
+          {
+            "word": "funda",
+            "startSec": 1.436,
+            "endSec": 1.816
+          },
+          {
+            "word": "traz",
+            "startSec": 1.816,
+            "endSec": 2.137
+          },
+          {
+            "word": "risco",
+            "startSec": 2.137,
+            "endSec": 2.516
+          },
+          {
+            "word": "de",
+            "startSec": 2.516,
+            "endSec": 2.718
+          },
+          {
+            "word": "afogamento",
+            "startSec": 2.718,
+            "endSec": 3.395
+          },
+          {
+            "word": "e",
+            "startSec": 3.395,
+            "endSec": 3.597
+          },
+          {
+            "word": "o",
+            "startSec": 3.597,
+            "endSec": 3.798
+          },
+          {
+            "word": "banho",
+            "startSec": 3.798,
+            "endSec": 4.178
+          },
+          {
+            "word": "tardio",
+            "startSec": 4.178,
+            "endSec": 4.618
+          },
+          {
+            "word": "não",
+            "startSec": 4.618,
+            "endSec": 4.879
+          },
+          {
+            "word": "seca",
+            "startSec": 4.879,
+            "endSec": 5.199
+          },
+          {
+            "word": "até",
+            "startSec": 5.199,
+            "endSec": 5.46
+          },
+          {
+            "word": "a",
+            "startSec": 5.46,
+            "endSec": 5.662
+          },
+          {
+            "word": "noite.",
+            "startSec": 5.662,
+            "endSec": 6.22
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene_06",
+      "title": "6. A fórmula correta",
+      "narration": "A fórmula correta: banheira rasa com dois dedos de água fresca, oferecida sempre pela manhã.",
+      "voiceStyle": "Entusiasmado e esclarecedor",
+      "paddingSec": 0.45,
+      "camera": {
+        "x": 560,
+        "y": 880,
+        "zoom": 1.1
+      },
+      "cutawayProgress": 0,
+      "mood": "day",
+      "narrativePhase": "refinement",
+      "outcome": "success",
+      "activeStates": {
+        "banheira_tipo": "banheira_rasa",
+        "estado_ave": "feliz_banhando",
+        "horario_clima": "manha_solar"
+      },
+      "instances": [
+        {
+          "id": "inst_cenario_s6",
+          "ref": "scenery_sala_pet",
+          "view": "day",
+          "x": 540,
+          "y": 960,
+          "scale": 1
+        },
+        {
+          "id": "inst_banheira_s6",
+          "ref": "obj_banheira_rasa",
+          "view": "side",
+          "state": "com_agua_rasa",
+          "x": 520,
+          "y": 900,
+          "scale": 1,
+          "mountOn": {
+            "instanceId": "inst_cenario_s6",
+            "surface": "mesa",
+            "offsetY": 0
+          }
+        },
+        {
+          "id": "inst_calopsita_s6",
+          "ref": "char_calopsita",
+          "view": "side",
+          "state": "feliz_banhando",
+          "x": 631,
+          "y": 860,
+          "scale": 1,
+          "mountOn": {
+            "instanceId": "inst_banheira_s6",
+            "surface": "borda_pouso",
+            "offsetY": 0
+          }
+        }
+      ],
+      "professor": {
+        "visible": true,
+        "x": 190,
+        "y": 1395,
+        "scale": 0.95,
+        "pose": "presenting",
+        "expression": "happy"
+      },
+      "activeFlows": [],
+      "visibleLabels": [],
+      "highlights": [],
+      "showQuestionMarks": false,
+      "beats": [
+        {
+          "id": "auto_b_6",
+          "atWord": "banheira",
+          "atProgress": 0.42,
+          "action": "highlight",
+          "target": "alvo_banheira_rasa"
+        }
+      ],
+      "audio": {
+        "relativeUrl": "/media/banho-correto-para-aves-de-gaiola-fjk9/audio/scene_06_49c86634e6.wav?v=1797446039447",
+        "provider": "gemini-tts",
+        "voiceName": "Fenrir",
+        "textHash": "49c86634e6",
+        "durationSec": 6.69,
+        "rmsPerFrame": [
+          0.579,
+          0.677,
+          0.225,
+          0.166,
+          0.19,
+          0.19,
+          0.126,
+          1,
+          1,
+          0.743,
+          0.795,
+          0.819,
+          0.76,
+          0.693,
+          0.638,
+          0.956,
+          0.484,
+          0,
+          0.222,
+          0.201,
+          0.967,
+          0.835,
+          0.618,
+          0.71,
+          0.78,
+          0.582,
+          0.552,
+          0.295,
+          0,
+          0,
+          0.208,
+          0.364,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.348,
+          0.459,
+          0.498,
+          0.421,
+          0.917,
+          0.801,
+          0.747,
+          0.871,
+          0.788,
+          0.625,
+          0.59,
+          0.593,
+          0.681,
+          0.847,
+          0.848,
+          0.595,
+          0.686,
+          0.697,
+          0.7,
+          0.591,
+          0.311,
+          0.22,
+          0.234,
+          0.363,
+          0.901,
+          0.966,
+          0.934,
+          1,
+          0.785,
+          0.451,
+          0.328,
+          0.37,
+          0.245,
+          0.512,
+          0.45,
+          0.36,
+          0.215,
+          0,
+          0,
+          0.243,
+          0.393,
+          0.775,
+          0.709,
+          0.696,
+          0.716,
+          0.634,
+          0.385,
+          0.448,
+          0.614,
+          0.764,
+          0.879,
+          0.807,
+          0.984,
+          0.6,
+          0.433,
+          0.4,
+          0.347,
+          0.301,
+          0.489,
+          0.904,
+          0.802,
+          0.582,
+          0.318,
+          0.271,
+          0.496,
+          0.529,
+          0.414,
+          0.386,
+          0.297,
+          0.262,
+          0.618,
+          0.832,
+          0.839,
+          0.692,
+          0.38,
+          0.346,
+          0.74,
+          0.558,
+          0.23,
+          0.146,
+          0,
+          0,
+          0.334,
+          0.522,
+          0.596,
+          0.654,
+          0.628,
+          0.515,
+          0.371,
+          0,
+          0.248,
+          0.82,
+          0.462,
+          0.246,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.405,
+          0.599,
+          0.187,
+          0.171,
+          0.478,
+          0.816,
+          0.258,
+          0.637,
+          0.627,
+          0.343,
+          0.487,
+          0.539,
+          0.242,
+          0.549,
+          0.327,
+          0.439,
+          0.772,
+          0.572,
+          0.353,
+          0.545,
+          0.701,
+          0.672,
+          0.707,
+          0.804,
+          0.487,
+          0.897,
+          0.648,
+          0.681,
+          0.927,
+          0.699,
+          0,
+          0,
+          0,
+          0.602,
+          0.65,
+          0.594,
+          0,
+          0,
+          0.672,
+          0.785,
+          0.617,
+          0.752,
+          0.644,
+          0.518,
+          0.674,
+          0.601,
+          0.532,
+          0.517,
+          0.558,
+          0.422,
+          0.355,
+          0.172,
+          0,
+          0
+        ],
+        "words": [
+          {
+            "word": "A",
+            "startSec": 0,
+            "endSec": 0.169
+          },
+          {
+            "word": "fórmula",
+            "startSec": 0.469,
+            "endSec": 1.049
+          },
+          {
+            "word": "correta:",
+            "startSec": 1.049,
+            "endSec": 1.849
+          },
+          {
+            "word": "banheira",
+            "startSec": 2.239,
+            "endSec": 2.689
+          },
+          {
+            "word": "rasa",
+            "startSec": 2.689,
+            "endSec": 3.089
+          },
+          {
+            "word": "com",
+            "startSec": 3.089,
+            "endSec": 3.279
+          },
+          {
+            "word": "dois",
+            "startSec": 3.499,
+            "endSec": 3.819
+          },
+          {
+            "word": "dedos",
+            "startSec": 3.819,
+            "endSec": 4.129
+          },
+          {
+            "word": "de",
+            "startSec": 4.129,
+            "endSec": 4.239
+          },
+          {
+            "word": "água",
+            "startSec": 4.239,
+            "endSec": 4.619
+          },
+          {
+            "word": "fresca,",
+            "startSec": 4.619,
+            "endSec": 5.229
+          },
+          {
+            "word": "oferecida",
+            "startSec": 5.499,
+            "endSec": 5.999
+          },
+          {
+            "word": "sempre",
+            "startSec": 5.999,
+            "endSec": 6.309
+          },
+          {
+            "word": "pela",
+            "startSec": 6.309,
+            "endSec": 6.519
+          },
+          {
+            "word": "manhã.",
+            "startSec": 6.519,
+            "endSec": 6.69
+          }
+        ]
+      }
+    },
+    {
+      "id": "scene_07",
+      "title": "7. Banho voluntário e seguro",
+      "narration": "A ave entra livremente por curiosidade, limpa a plumagem e seca no calor suave do sol!",
+      "voiceStyle": "Alegre e conclusivo",
+      "paddingSec": 0.7,
+      "camera": {
+        "x": 560,
+        "y": 880,
+        "zoom": 1
+      },
+      "cutawayProgress": 0,
+      "mood": "day",
+      "narrativePhase": "solution",
+      "outcome": "success",
+      "activeStates": {
+        "banheira_tipo": "banheira_rasa",
+        "estado_ave": "feliz_banhando",
+        "horario_clima": "manha_solar"
+      },
+      "instances": [
+        {
+          "id": "inst_cenario_s7",
+          "ref": "scenery_sala_pet",
+          "view": "day",
+          "x": 540,
+          "y": 960,
+          "scale": 1
+        },
+        {
+          "id": "inst_banheira_s7",
+          "ref": "obj_banheira_rasa",
+          "view": "side",
+          "state": "com_agua_rasa",
+          "x": 540,
+          "y": 896,
+          "scale": 1.05,
+          "mountOn": {
+            "instanceId": "inst_cenario_s7",
+            "surface": "mesa",
+            "offsetY": 0
+          }
+        },
+        {
+          "id": "inst_calopsita_s7",
+          "ref": "char_calopsita",
+          "view": "front",
+          "state": "feliz_banhando",
+          "x": 540,
+          "y": 894,
+          "scale": 1.05,
+          "mountOn": {
+            "instanceId": "inst_banheira_s7",
+            "surface": "fundo_antiderrapante",
+            "offsetY": 0
+          }
+        }
+      ],
+      "professor": {
+        "visible": true,
+        "x": 190,
+        "y": 1395,
+        "scale": 0.95,
+        "pose": "celebrating",
+        "expression": "proud"
+      },
+      "activeFlows": [
+        "fluxo_banho_feliz"
+      ],
+      "visibleLabels": [],
+      "highlights": [],
+      "showQuestionMarks": false,
+      "beats": [
+        {
+          "id": "auto_b_7",
+          "atWord": "curiosidade,",
+          "atProgress": 0.42,
+          "action": "highlight",
+          "target": "alvo_borrifador"
+        }
+      ],
+      "audio": {
+        "relativeUrl": "/media/banho-correto-para-aves-de-gaiola-fjk9/audio/scene_07_56d5c8e08f.wav?v=1797446050682",
+        "provider": "gemini-tts",
+        "voiceName": "Fenrir",
+        "textHash": "56d5c8e08f",
+        "durationSec": 5.98,
+        "rmsPerFrame": [
+          0.672,
+          1,
+          1,
+          0.933,
+          1,
+          1,
+          0.977,
+          0.892,
+          0.653,
+          0.269,
+          0.129,
+          0.223,
+          0.565,
+          0.633,
+          0.514,
+          0.492,
+          0.545,
+          0.706,
+          0.787,
+          0.235,
+          0,
+          0.158,
+          0.713,
+          0.697,
+          0.508,
+          0.603,
+          0.496,
+          0.604,
+          0.614,
+          0.48,
+          0.183,
+          0.514,
+          0.566,
+          0.905,
+          0.727,
+          0.553,
+          0.585,
+          0.443,
+          0.461,
+          0.47,
+          0.57,
+          0.237,
+          0.168,
+          0.233,
+          0.22,
+          0,
+          0,
+          0.414,
+          0.59,
+          0.247,
+          0.151,
+          0,
+          0.14,
+          0.411,
+          0.855,
+          0.466,
+          0.575,
+          0.915,
+          0.799,
+          0.717,
+          0.446,
+          0.322,
+          0.573,
+          0.345,
+          0.193,
+          0.4,
+          0.523,
+          0.548,
+          0.539,
+          0.656,
+          0.627,
+          0.618,
+          0.242,
+          0.218,
+          0.446,
+          0.46,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.447,
+          0.478,
+          0.93,
+          1,
+          0.874,
+          0.706,
+          0.202,
+          0.425,
+          0.874,
+          0.572,
+          0,
+          0,
+          0.464,
+          0.919,
+          0.706,
+          0.906,
+          1,
+          0.641,
+          0.616,
+          0.621,
+          0.713,
+          0.703,
+          0.719,
+          0.403,
+          0.444,
+          0.606,
+          0.467,
+          0.353,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0.499,
+          0.584,
+          0.485,
+          0.594,
+          0.608,
+          0.617,
+          0.388,
+          0.818,
+          0.663,
+          0.377,
+          0,
+          0.155,
+          0.603,
+          0.634,
+          0.735,
+          0.761,
+          0.397,
+          0,
+          0.209,
+          0.501,
+          0.882,
+          0.762,
+          0.577,
+          0.452,
+          0.733,
+          0.776,
+          0.622,
+          0.184,
+          0.235,
+          0.333,
+          0.324,
+          0.143,
+          0.664,
+          0.808,
+          0.875,
+          0.837,
+          0.753,
+          0.216,
+          0.407,
+          0.463,
+          0.203,
+          0.444,
+          0.297,
+          0.444,
+          0.519,
+          0.391,
+          0.53,
+          0.629,
+          0.591,
+          0.421,
+          0.162,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "words": [
+          {
+            "word": "A",
+            "startSec": 0.12,
+            "endSec": 0.24
+          },
+          {
+            "word": "ave",
+            "startSec": 0.24,
+            "endSec": 0.52
+          },
+          {
+            "word": "entra",
+            "startSec": 0.52,
+            "endSec": 0.84
+          },
+          {
+            "word": "livremente",
+            "startSec": 0.84,
+            "endSec": 1.38
+          },
+          {
+            "word": "por",
+            "startSec": 1.38,
+            "endSec": 1.54
+          },
+          {
+            "word": "curiosidade,",
+            "startSec": 1.54,
+            "endSec": 2.28
+          },
+          {
+            "word": "limpa",
+            "startSec": 2.42,
+            "endSec": 2.8
+          },
+          {
+            "word": "a",
+            "startSec": 2.8,
+            "endSec": 2.92
+          },
+          {
+            "word": "plumagem",
+            "startSec": 2.92,
+            "endSec": 3.52
+          },
+          {
+            "word": "e",
+            "startSec": 3.52,
+            "endSec": 3.65
+          },
+          {
+            "word": "seca",
+            "startSec": 3.65,
+            "endSec": 4.08
+          },
+          {
+            "word": "no",
+            "startSec": 4.08,
+            "endSec": 4.22
+          },
+          {
+            "word": "calor",
+            "startSec": 4.22,
+            "endSec": 4.64
+          },
+          {
+            "word": "suave",
+            "startSec": 4.64,
+            "endSec": 5.12
+          },
+          {
+            "word": "do",
+            "startSec": 5.12,
+            "endSec": 5.26
+          },
+          {
+            "word": "sol!",
+            "startSec": 5.26,
+            "endSec": 5.82
+          }
+        ]
+      }
+    }
+  ]
+}

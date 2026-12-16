@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.env
+projects/*/audio/*.wav
+projects/*/exports/*.mp4
+.remotion/
+projects/_checkpoints/

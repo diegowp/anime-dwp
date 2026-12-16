@@ -1,0 +1,287 @@
+{
+  "id": "encanamento-casa",
+  "meta": {
+    "title": "Como funciona o encanamento da casa?",
+    "topic": "Encanamento residencial: caixa d’água, tubulação nas paredes, torneira, sifão e esgoto",
+    "fps": 30,
+    "width": 1080,
+    "height": 1920,
+    "voice": {
+      "model": "gemini-3.8-flash-tts",
+      "voiceName": "Kore",
+      "style": "Professor brasileiro didático, voz acolhedora, clara, ritmo animado e natural"
+    }
+  },
+  "world": {
+    "template": "plumbing-house",
+    "theme": "paper-warm",
+    "badgeText": "Como funciona?"
+  },
+  "scenes": [
+    {
+      "id": "scene_01",
+      "title": "1. A Casa por Fora",
+      "narration": "Você já parou para pensar por onde a água passa escondida dentro das paredes da sua casa?",
+      "voiceStyle": "Curioso e acolhedor, convidando o espectador a prestar atenção",
+      "paddingSec": 0.45,
+      "camera": {
+        "x": 540,
+        "y": 920,
+        "zoom": 1
+      },
+      "cutawayProgress": 0,
+      "professor": {
+        "visible": true,
+        "x": 200,
+        "y": 1385,
+        "scale": 1,
+        "pose": "presenting",
+        "expression": "curious"
+      },
+      "activeFlows": [],
+      "visibleLabels": [],
+      "highlights": [],
+      "showSmellBlock": false,
+      "showQuestionMarks": false,
+      "beats": [
+        {
+          "id": "b1_questions",
+          "atWord": "escondida",
+          "atProgress": 0.45,
+          "action": "showQuestionMarks",
+          "target": "house"
+        }
+      ]
+    },
+    {
+      "id": "scene_02",
+      "title": "2. Cortando as Paredes",
+      "narration": "Se a gente cortar a parede, olha só: tudo começa lá no alto, na caixa d’água, que usa a gravidade para empurrar a água limpa pelos canos azuis.",
+      "voiceStyle": "Entusiasmado, revelando um segredo visual",
+      "paddingSec": 0.45,
+      "camera": {
+        "x": 540,
+        "y": 780,
+        "zoom": 1.16
+      },
+      "cutawayProgress": 1,
+      "professor": {
+        "visible": true,
+        "x": 185,
+        "y": 1395,
+        "scale": 0.96,
+        "pose": "pointing_up",
+        "expression": "happy"
+      },
+      "activeFlows": [],
+      "visibleLabels": [],
+      "highlights": [],
+      "showSmellBlock": false,
+      "showQuestionMarks": false,
+      "beats": [
+        {
+          "id": "b2_tank_label",
+          "atWord": "caixa",
+          "atProgress": 0.42,
+          "action": "showLabel",
+          "target": "water_tank",
+          "label": "Caixa d’água"
+        },
+        {
+          "id": "b2_tank_hi",
+          "atWord": "caixa",
+          "atProgress": 0.42,
+          "action": "highlight",
+          "target": "water_tank"
+        },
+        {
+          "id": "b2_cold_flow",
+          "atWord": "empurrar",
+          "atProgress": 0.68,
+          "action": "startFlow",
+          "target": "cold_water"
+        },
+        {
+          "id": "b2_pipes_label",
+          "atWord": "azuis",
+          "atProgress": 0.82,
+          "action": "showLabel",
+          "target": "cold_pipes",
+          "label": "Água limpa"
+        }
+      ]
+    },
+    {
+      "id": "scene_03",
+      "title": "3. Da Torneira até o Ralo",
+      "narration": "Quando você abre a torneira, a pressão faz a água sair na hora. Depois de usada, ela desce pelo ralo em direção ao esgoto.",
+      "voiceStyle": "Explicativo, claro e dinâmico",
+      "paddingSec": 0.45,
+      "camera": {
+        "x": 635,
+        "y": 1005,
+        "zoom": 1.62
+      },
+      "cutawayProgress": 1,
+      "professor": {
+        "visible": true,
+        "x": 175,
+        "y": 1410,
+        "scale": 0.92,
+        "pose": "pointing_right",
+        "expression": "happy"
+      },
+      "activeFlows": [
+        "cold_water"
+      ],
+      "visibleLabels": [
+        "water_tank"
+      ],
+      "highlights": [],
+      "showSmellBlock": false,
+      "showQuestionMarks": false,
+      "beats": [
+        {
+          "id": "b3_faucet",
+          "atWord": "torneira",
+          "atProgress": 0.2,
+          "action": "startFlow",
+          "target": "faucet_stream"
+        },
+        {
+          "id": "b3_sink_hi",
+          "atWord": "torneira",
+          "atProgress": 0.2,
+          "action": "highlight",
+          "target": "sink"
+        },
+        {
+          "id": "b3_drain",
+          "atWord": "ralo",
+          "atProgress": 0.65,
+          "action": "startFlow",
+          "target": "drain_water"
+        },
+        {
+          "id": "b3_drain_label",
+          "atWord": "ralo",
+          "atProgress": 0.65,
+          "action": "showLabel",
+          "target": "sink",
+          "label": "Pia e ralo"
+        }
+      ]
+    },
+    {
+      "id": "scene_04",
+      "title": "4. O Segredo do Sifão",
+      "narration": "Mas espera! Antes do esgoto, existe essa curva chamada sifão. Ele guarda um pouquinho de água lá dentro para bloquear o mau cheiro de voltar para a casa!",
+      "voiceStyle": "Surpreso no começo e depois satisfeito ao revelar o truque",
+      "paddingSec": 0.5,
+      "camera": {
+        "x": 650,
+        "y": 1155,
+        "zoom": 2.05
+      },
+      "cutawayProgress": 1,
+      "professor": {
+        "visible": true,
+        "x": 175,
+        "y": 1410,
+        "scale": 0.9,
+        "pose": "surprised",
+        "expression": "surprised"
+      },
+      "activeFlows": [
+        "cold_water",
+        "faucet_stream",
+        "drain_water"
+      ],
+      "visibleLabels": [],
+      "highlights": [],
+      "showSmellBlock": false,
+      "showQuestionMarks": false,
+      "beats": [
+        {
+          "id": "b4_siphon_hi",
+          "atWord": "sifao",
+          "atProgress": 0.34,
+          "action": "highlight",
+          "target": "siphon"
+        },
+        {
+          "id": "b4_siphon_label",
+          "atWord": "sifao",
+          "atProgress": 0.34,
+          "action": "showLabel",
+          "target": "siphon",
+          "label": "Sifão (selo d’água)"
+        },
+        {
+          "id": "b4_smell_block",
+          "atWord": "cheiro",
+          "atProgress": 0.68,
+          "action": "showSmellBlock",
+          "target": "siphon"
+        }
+      ]
+    },
+    {
+      "id": "scene_05",
+      "title": "5. O Ciclo Completo",
+      "narration": "Por fim, a água segue pelos canos inclinados no subsolo até a rede de esgoto da rua. Simples, invisível e funcionando o dia todo!",
+      "voiceStyle": "Conclusivo, leve e sorridente",
+      "paddingSec": 0.75,
+      "camera": {
+        "x": 540,
+        "y": 955,
+        "zoom": 1.04
+      },
+      "cutawayProgress": 1,
+      "professor": {
+        "visible": true,
+        "x": 195,
+        "y": 1390,
+        "scale": 1,
+        "pose": "celebrating",
+        "expression": "proud"
+      },
+      "activeFlows": [
+        "cold_water",
+        "faucet_stream",
+        "drain_water"
+      ],
+      "visibleLabels": [
+        "water_tank",
+        "siphon"
+      ],
+      "highlights": [],
+      "showSmellBlock": true,
+      "showQuestionMarks": false,
+      "beats": [
+        {
+          "id": "b5_sewage_flow",
+          "atWord": "inclinados",
+          "atProgress": 0.25,
+          "action": "startFlow",
+          "target": "sewage_main"
+        },
+        {
+          "id": "b5_sewage_label",
+          "atWord": "esgoto",
+          "atProgress": 0.5,
+          "action": "showLabel",
+          "target": "sewage",
+          "label": "Rede de esgoto"
+        },
+        {
+          "id": "b5_sewage_hi",
+          "atWord": "esgoto",
+          "atProgress": 0.5,
+          "action": "highlight",
+          "target": "sewage"
+        }
+      ]
+    }
+  ]
+}
